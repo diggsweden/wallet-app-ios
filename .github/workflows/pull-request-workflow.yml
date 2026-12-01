@@ -44,6 +44,14 @@ jobs:
         with:
           xcode-version: ${{ vars.XCODE_VERSION || '26.4' }}
 
+      - name: Start machine sampler
+        shell: bash
+        run: |
+          sysctl -n hw.ncpu hw.memsize
+          xcodebuild -version
+          xcrun simctl list runtimes
+          nohup bash -c 'while true; do date -u +%H:%M:%S; top -l 2 -s 2 -o cpu -n 12 -stats command,cpu,mem | tail -13; memory_pressure | tail -1; sysctl -n vm.swapusage; sleep 15; done' > "$RUNNER_TEMP/sampler.log" 2>&1 &
+
       - name: Check PR branch is up to date
         shell: bash
         env:
@@ -77,6 +85,11 @@ jobs:
           xcresult-path: PackageTestResults.xcresult
           artifact-name: package-coverage-report
           title: Package Code Coverage
+
+      - name: Print machine samples
+        if: always()
+        shell: bash
+        run: cat "$RUNNER_TEMP/sampler.log"
 
   # TODO: Enable when UI tests are implemented
   # ui-tests:

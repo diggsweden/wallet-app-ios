@@ -19,6 +19,9 @@ runs:
     - run: defaults write com.apple.dt.Xcode IDESkipPackagePluginFingerprintValidatation -bool YES
       shell: bash
 
+    - run: defaults write com.apple.dt.XCBuild IgnoreFileSystemDeviceInodeChanges -bool YES
+      shell: bash
+
     - run: brew install swiftlint
       shell: bash
 
