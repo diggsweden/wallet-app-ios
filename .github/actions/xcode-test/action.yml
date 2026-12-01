@@ -15,10 +15,6 @@ runs:
       shell: bash
       run: xcodegen generate --use-cache --cache-path .xcodegen/cache
 
-    - name: Boot simulator
-      shell: bash
-      run: xcrun simctl bootstatus "iPhone 17" -b
-
     - name: Run unit tests
       shell: bash
       run: |
@@ -27,7 +23,7 @@ runs:
         xcodebuild test \
           -workspace Wallet.xcworkspace \
           -scheme WalletTests \
-          -destination 'platform=iOS Simulator,name=iPhone 17' \
+          -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.0' \
           -resultBundlePath TestResults.xcresult \
           COMPILER_INDEX_STORE_ENABLE=NO \
         | xcbeautify
@@ -40,7 +36,7 @@ runs:
         xcodebuild test \
           -workspace Wallet.xcworkspace \
           -scheme PackageTests \
-          -destination 'platform=iOS Simulator,name=iPhone 17' \
+          -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.0' \
           -resultBundlePath PackageTestResults.xcresult \
           COMPILER_INDEX_STORE_ENABLE=NO \
         | xcbeautify
