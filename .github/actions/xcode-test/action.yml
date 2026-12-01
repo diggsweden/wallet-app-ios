@@ -15,6 +15,10 @@ runs:
       shell: bash
       run: xcodegen generate --use-cache --cache-path .xcodegen/cache
 
+    - name: Boot simulator
+      shell: bash
+      run: xcrun simctl bootstatus "iPhone 17" -b
+
     - name: Run unit tests
       shell: bash
       run: |
