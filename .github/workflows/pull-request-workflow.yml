@@ -50,7 +50,7 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          git fetch origin "$BASE_REF" --depth=1
+          git fetch origin "$BASE_REF"
 
           BASE="origin/$BASE_REF"
           HEAD="$HEAD_SHA"
