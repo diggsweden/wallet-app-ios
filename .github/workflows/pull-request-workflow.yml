@@ -59,6 +59,10 @@ jobs:
           xcrun simctl list runtimes
           nohup bash -c 'while true; do date -u +%H:%M:%S; top -l 2 -s 2 -o cpu -n 12 -stats command,cpu,mem | tail -13; memory_pressure | tail -1; sysctl -n vm.swapusage; sleep 15; done' > "$RUNNER_TEMP/sampler.log" 2>&1 &
 
+      - name: Pre-boot simulator
+        shell: bash
+        run: xcrun simctl boot "iPhone 17"
+
       - name: Check PR branch is up to date
         shell: bash
         env:
