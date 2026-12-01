@@ -23,7 +23,7 @@ runs:
         xcodebuild test \
           -workspace Wallet.xcworkspace \
           -scheme WalletTests \
-          -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.0' \
+          -destination 'platform=iOS Simulator,name=iPhone 17' \
           -resultBundlePath TestResults.xcresult \
           COMPILER_INDEX_STORE_ENABLE=NO \
         | xcbeautify
@@ -36,7 +36,7 @@ runs:
         xcodebuild test \
           -workspace Wallet.xcworkspace \
           -scheme PackageTests \
-          -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.0' \
+          -destination 'platform=iOS Simulator,name=iPhone 17' \
           -resultBundlePath PackageTestResults.xcresult \
           COMPILER_INDEX_STORE_ENABLE=NO \
         | xcbeautify
