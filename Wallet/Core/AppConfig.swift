@@ -10,7 +10,7 @@ enum AppConfig {
     #if LOCALHOST
       #URL("http://localhost:8082/wallet-client-gateway")
     #else
-      #URL("https://wallet.sandbox.digg.se/api")
+      #URL("https://client-gateway.provider.pub.testplattformen.wallet.digg.se")
     #endif
   }
 
@@ -18,7 +18,7 @@ enum AppConfig {
     #if LOCALHOST
       #URL("https://localhost/pid-issuer")
     #else
-      #URL("https://wallet.sandbox.digg.se/pid-issuer")
+      #URL("https://pid-issuer.interop.pub.testplattformen.wallet.digg.se/pid-issuer")
     #endif
   }
 
