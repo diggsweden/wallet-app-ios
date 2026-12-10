@@ -16,25 +16,34 @@ concurrency:
 
 jobs:
   pr-checks:
-    uses: diggsweden/reusable-ci/.github/workflows/pullrequest-orchestrator.yml@1a76b0c1a69952742ea663c8cfe77d8fe1d168ad # v3.1.0
+    name: Quality checks
+    # Forge CI owns the lint and security gate: the checks of nanolinter.toml
+    # and the Swift linters, which fail the pull request on a finding. The
+    # Xcode tests run in the unit-tests job below.
+    uses: diggsweden/forge-ci/.github/workflows/pullrequest-orchestrator.yml@9ea1e2442619cf55ad54b594a2661a4b80c57582 # v0.96.4
     permissions:
-      contents: read
-      packages: read
-      security-events: write
+      actions: read # Download workflow result artifacts
+      contents: read # Clone repository and read source code
     secrets:
+      # Optional: uploads lint security findings (SARIF) to Code Scanning.
       CODE_SCANNING_TOKEN: ${{ secrets.CODE_SCANNING_TOKEN }}
     with:
-      reusable-ci-ref: 1a76b0c1a69952742ea663c8cfe77d8fe1d168ad
-      project-type: xcode-ios
-      linters.devbasecheck: true
-      linters.megalint: false
-      linters.commitlint: false
-      linters.licenselint: false
-      linters.dependencyreview: true
-      linters.swiftformat: true
-      linters.swiftlint: true
+      # Runtime images are pinned to the same Forge CI release.
+      runtime-image: ghcr.io/diggsweden/forge-ci-runtime-base@sha256:a76ffe677601fcd1c9ff5efca146e141b5394ffe33de7d316f5e6fd1a773b23b # v0.96.4
+      # The lint image, pinned by digest: the plan job refuses a tag.
+      # This plan contains only cross-platform checks; Xcode runs in the native job.
+      nanolinter-image: ghcr.io/itiquette/nanolinter:v0.94.20-core@sha256:d7698baa73106d3feb215e0d4f8aed8c974769cf3a4c5c5b7e5e7cd8d3bd81c6
+      linters-swiftformat: true
+      linters-swiftlint: true
+      # The Swift linters run on the same macOS runner as the unit tests.
+      runs-on-darwin-arm64: ${{ format('["{0}"]', vars.MACOS_VERSION || 'macos-26') }}
+      # Lint findings fail the pull request, as the lint job did before.
+      # Dependency advisories are reported and do not fail it: the scan
+      # covers every dependency, not only the ones a pull request changes.
+      enforce-lint: true
 
   unit-tests:
+    name: Build and test
     runs-on: ${{ vars.MACOS_VERSION || 'macos-26' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
