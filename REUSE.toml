@@ -7,7 +7,9 @@ version = 1
 # Main project files
 [[annotations]]
 path = [
+  "AGENTS.md",
   "CHANGELOG.md",
+  "CLAUDE.md",
   "**/README.md",
   "docs/DEVELOPMENT.md",
   "REUSE.toml",

@@ -22,6 +22,6 @@ Config-Localhost.xcconfig
 # Snapshot test output
 **/__Snapshots__/
 
-# Claude
-CLAUDE.md
-PROJECT_INDEX.md
+# Personal agent overrides
+CLAUDE.local.md
+AGENTS.override.md
