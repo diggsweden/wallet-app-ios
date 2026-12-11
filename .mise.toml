@@ -17,7 +17,7 @@ PIP_INDEX_URL = "{{ get_env(name='PIP_INDEX_URL', default='') }}"
 [tools]
 # Nanolinter release archives are Linux-only; macOS uses its native source build.
 "forgejo:itiquette/nanolinter" = { version = "0.94.13", os = ["linux"], api_url = "https://codefloe.com/api/v1" }
-"aqua:yonaskolb/XcodeGen" = { version = "2.46.0", os = ["macos"] }
+"aqua:yonaskolb/XcodeGen" = { version = "2.49.0", os = ["macos"] }
 "aqua:casey/just" = "1.59.0"
 "aqua:rhysd/actionlint" = "v1.7.12"
 "forgejo:itiquette/gommitlint" = { version = "0.94.5", api_url = "https://codefloe.com/api/v1" }
