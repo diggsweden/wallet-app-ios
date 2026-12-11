@@ -23,7 +23,7 @@ PIP_INDEX_URL = "{{ get_env(name='PIP_INDEX_URL', default='') }}"
 "forgejo:itiquette/gommitlint" = { version = "0.94.5", api_url = "https://codefloe.com/api/v1" }
 "aqua:zricethezav/gitleaks" = "v8.30.1"
 "aqua:rvben/rumdl" = "0.3.10"
-"aqua:koalaman/shellcheck" = "v0.11.0"
+"aqua:koalaman/shellcheck" = "v0.12.0"
 "aqua:mvdan/sh" = "v3.14.1"
 "aqua:google/yamlfmt" = "v0.21.0"
 "pipx:reuse" = "6.3.0"
