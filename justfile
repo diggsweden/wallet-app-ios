@@ -82,6 +82,11 @@ setup-configuration:
 update-openapi-spec:
     @./scripts/update-openapi-spec.sh
 
+# ▪ Scaffold a local Swift package and wire it into project.yml (see --help)
+[group('setup')]
+new-package *ARGS:
+    @swift run --package-path scripts/swift/NewPackage --quiet new-package {{ARGS}}
+
 # ==================================================================================== #
 # BUILD - Application builds
 # ==================================================================================== #
