@@ -2,14 +2,14 @@
 #
 # SPDX-License-Identifier: CC0-1.0
 
-# Release Dev Workflow
+# Release Snapshot Workflow
 #
 # This workflow builds the iOS app and uploads to TestFlight for testing.
 # Triggered manually via workflow_dispatch (GitHub Actions UI).
 #
 # How to use:
 # 1. Go to Actions tab in GitHub
-# 2. Select "Release Dev Workflow"
+# 2. Select "Release Snapshot Workflow"
 # 3. Click "Run workflow"
 # 4. Select branch to build from
 # 5. Click "Run workflow"
@@ -17,13 +17,13 @@
 # Created artifacts:
 # - IPA uploaded to TestFlight
 
-name: Release Dev Workflow
+name: Release Snapshot Workflow
 
 on:
   workflow_dispatch:
 
 concurrency:
-  group: release-dev-${{ github.ref }}
+  group: snapshot-${{ github.ref_name }}
   cancel-in-progress: true
 
 permissions:
@@ -37,41 +37,43 @@ jobs:
 
   build:
     needs: build-number
-    uses: diggsweden/reusable-ci/.github/workflows/build-xcode-ios.yml@1a76b0c1a69952742ea663c8cfe77d8fe1d168ad # v3.1.0
+    uses: diggsweden/forge-ci/.github/workflows/build-xcode-ios.yml@2e8d94e287335b5cb6c506fd1cdb504dc21ea4f0 # v0.96.6
     permissions:
       contents: read
     secrets:
-      CERTIFICATE_BASE64: ${{ secrets.CERTIFICATE_BASE64 }}
-      CERTIFICATE_PASSPHRASE: ${{ secrets.CERTIFICATE_PASSPHRASE }}
+      # Forge CI names the certificate secrets IOS_SIGNING_*; the repository
+      # secrets keep their names. The build mints its own keychain password.
+      IOS_SIGNING_CERTIFICATE_BASE64: ${{ secrets.CERTIFICATE_BASE64 }}
+      IOS_SIGNING_CERTIFICATE_PASSPHRASE: ${{ secrets.CERTIFICATE_PASSPHRASE }}
       PROVISIONING_PROFILE_BASE64: ${{ secrets.PROVISIONING_PROFILE_BASE64 }}
-      KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
       XCCONFIG_BASE64: ${{ secrets.XCCONFIG_BASE64 }}
     with:
-      reusable-ci-ref: 1a76b0c1a69952742ea663c8cfe77d8fe1d168ad
-      xcode-version: ${{ vars.XCODE_VERSION }}
-      macos-version: ${{ vars.MACOS_VERSION }}
+      # Empty uses the runner's default (auto-detected Xcode 27.1 on xcode-27).
+      xcode-version: ${{ vars.XCODE_VERSION || '' }}
+      # MACOS_VERSION holds the runner label (defaults to xcode-27).
+      runs-on-darwin-arm64: ${{ format('["{0}"]', vars.MACOS_VERSION || 'xcode-27') }}
       scheme: "Wallet Demo"
       workspace: "Wallet.xcworkspace"
       configuration: Release
       enable-code-signing: true
       export-options-var: EXPORT_OPTIONS_BASE64
-      artifact-name: wallet-ios-demo-dev
+      artifact-name: wallet-ios-demo-snapshot
       include-tag: false
       build-number: ${{ needs.build-number.outputs.value }}
       use-xcodegen: true
 
   upload-testflight:
     needs: build
-    uses: diggsweden/reusable-ci/.github/workflows/publish-apple-appstore.yml@1a76b0c1a69952742ea663c8cfe77d8fe1d168ad # v3.1.0
-
+    uses: diggsweden/forge-ci/.github/workflows/publish-apple-appstore.yml@2e8d94e287335b5cb6c506fd1cdb504dc21ea4f0 # v0.96.6
     permissions:
+      actions: read # Download the IPA of the build job
       contents: read
     secrets:
       APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
       APP_STORE_CONNECT_API_PRIVATE_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_API_PRIVATE_KEY_BASE64 }}
       APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
     with:
-      reusable-ci-ref: 1a76b0c1a69952742ea663c8cfe77d8fe1d168ad
-      ipa-artifact-name: wallet-ios-demo-dev
+      branch: ${{ github.ref }}
+      ipa-artifact-name: wallet-ios-demo-snapshot
       submit-for-review: false
       skip-validation: false

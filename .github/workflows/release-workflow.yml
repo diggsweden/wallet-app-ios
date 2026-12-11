@@ -4,14 +4,14 @@
 
 name: Release Workflow
 
-# Triggers on release tags - creates GitHub Release with IPA and uploads to TestFlight
+# Runs when you push a signed release-request/vX.Y.Z tag; the release bumps
+# the version, writes the changelog and creates the final vX.Y.Z tag, never
+# you. It creates the GitHub Release with the signed IPA and uploads the IPA
+# to App Store Connect (TestFlight).
 on:
   push:
     tags:
-      - "v[0-9]+.[0-9]+.[0-9]+"
-      - "v[0-9]+.[0-9]+.[0-9]+-alpha*"
-      - "v[0-9]+.[0-9]+.[0-9]+-beta*"
-      - "v[0-9]+.[0-9]+.[0-9]+-rc*"
+      - "release-request/v*"
 
 concurrency:
   group: release-${{ github.ref }}
@@ -26,55 +26,42 @@ jobs:
     permissions:
       contents: read
 
-  generate-artifacts-config:
-    needs: build-number
-    runs-on: ubuntu-latest
-    outputs:
-      config: ${{ steps.generate.outputs.config }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Generate artifacts config with build number
-        id: generate
-        env:
-          BUILD_NUMBER: ${{ needs.build-number.outputs.value }}
-          XCODE_VERSION: ${{ vars.XCODE_VERSION }}
-          MACOS_VERSION: ${{ vars.MACOS_VERSION }}
-        run: |
-          {
-            echo "config<<GITHUB_OUTPUT_EOF"
-            # shellcheck disable=SC2016 # envsubst needs the literal variable names
-            envsubst '${BUILD_NUMBER} ${XCODE_VERSION} ${MACOS_VERSION}' < .github/artifacts-config-template.yml
-            echo "GITHUB_OUTPUT_EOF"
-          } >> "$GITHUB_OUTPUT"
-
   release:
-    needs: generate-artifacts-config
-    uses: diggsweden/reusable-ci/.github/workflows/release-orchestrator.yml@1a76b0c1a69952742ea663c8cfe77d8fe1d168ad # v3.1.0
+    needs: build-number
+    uses: diggsweden/forge-ci/.github/workflows/release-orchestrator.yml@2e8d94e287335b5cb6c506fd1cdb504dc21ea4f0 # v0.96.6
     permissions:
-      contents: write
-      packages: write
-      id-token: write
-      attestations: write
-      security-events: write
-      actions: read
-      pull-requests: read
+      contents: write # Create GitHub releases and tags
+      packages: write # Required by the release route's publish stage
+      id-token: write # Keyless attestations of the release
+      actions: read # Read the run's artifacts
     secrets:
       RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+      # GPG signs the release commit and tag.
       RELEASE_GPG_PRIVATE_KEY: ${{ secrets.RELEASE_GPG_PRIVATE_KEY }}
       RELEASE_GPG_PASSPHRASE: ${{ secrets.RELEASE_GPG_PASSPHRASE }}
       RELEASE_GPG_PUBLIC_KEY: ${{ secrets.RELEASE_GPG_PUBLIC_KEY }}
-      AUTHORIZED_RELEASE_DEVELOPERS: ${{ secrets.AUTHORIZED_RELEASE_DEVELOPERS }}
       CODE_SCANNING_TOKEN: ${{ secrets.CODE_SCANNING_TOKEN }}
-      CERTIFICATE_BASE64: ${{ secrets.CERTIFICATE_BASE64 }}
-      CERTIFICATE_PASSPHRASE: ${{ secrets.CERTIFICATE_PASSPHRASE }}
+      # Forge CI names the certificate secrets IOS_SIGNING_*; the repository
+      # secrets keep their names. The build mints its own keychain password.
+      IOS_SIGNING_CERTIFICATE_BASE64: ${{ secrets.CERTIFICATE_BASE64 }}
+      IOS_SIGNING_CERTIFICATE_PASSPHRASE: ${{ secrets.CERTIFICATE_PASSPHRASE }}
       PROVISIONING_PROFILE_BASE64: ${{ secrets.PROVISIONING_PROFILE_BASE64 }}
-      KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
       XCCONFIG_BASE64: ${{ secrets.XCCONFIG_BASE64 }}
+      # The upload of the signed IPA to App Store Connect.
+      APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+      APP_STORE_CONNECT_API_PRIVATE_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_API_PRIVATE_KEY_BASE64 }}
+      APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
     with:
-      reusable-ci-ref: 1a76b0c1a69952742ea663c8cfe77d8fe1d168ad
-      artifacts-config: ${{ needs.generate-artifacts-config.outputs.config }}
-      release-publisher: github-cli
-      release.attachartifacts: |
-        build/export/*.ipa
-      release.signartifacts: false
-
+      # Every runtime image is pinned by digest: the workflow that runs it
+      # refuses anything else before its job starts. See
+      # https://github.com/diggsweden/forge-ci/blob/main/docs/runtime-images.md#advanced-pinning-recipe
+      runtime-image: ghcr.io/diggsweden/forge-ci-runtime-base:v0.96.6@sha256:2ce5cfb7da3ddfc20c7246f63af07e155102eb90c17352061a71e75dd088e397
+      runtime-image-full: ghcr.io/diggsweden/forge-ci-runtime:v0.96.6@sha256:2d8007ffc93604d3ca6443b79fd4a55959dcc8fd090cb5ece85c317db615cf04
+      # XCODE_VERSION overrides the Xcode version; empty uses the runner's
+      # default (auto-detected Xcode 27.1 on xcode-27).
+      xcode-version: ${{ vars.XCODE_VERSION }}
+      # MACOS_VERSION holds the runner label (defaults to xcode-27).
+      runs-on-darwin-arm64: ${{ format('["{0}"]', vars.MACOS_VERSION || 'xcode-27') }}
+      # The build number counts the commits of main, as before.
+      xcode-build-number: ${{ needs.build-number.outputs.value }}
+      release-sign-artifacts: false
