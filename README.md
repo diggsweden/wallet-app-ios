@@ -15,6 +15,7 @@
 - [mise](https://mise.jdx.dev) — tool version manager (installs `just`, `xcodegen`, and linters)
 - [just](https://github.com/casey/just) — command runner used for all development tasks
 - An API key for the sandbox environment (contact the team to obtain one)
+- A `wallet-design-system` checkout next to this repository for the local `WalletDesignTokens` Swift package
 
 ### 1. Install tools
 

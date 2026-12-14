@@ -17,9 +17,15 @@ let package = Package(
       targets: ["DesignSystem"],
     )
   ],
+  dependencies: [
+    .package(name: "WalletDesignTokens", path: "../../../wallet-design-system")
+  ],
   targets: [
     .target(
       name: "DesignSystem",
+      dependencies: [
+        .product(name: "WalletDesignTokens", package: "WalletDesignTokens")
+      ],
       resources: [
         .process("Resources/Fonts")
       ],
