@@ -65,7 +65,7 @@ enum SentryEventFilter {
       event.transaction = nil
     }
     event.context = allowedContexts(from: event.context)
-    for exception in event.exceptions {
+    for exception in event.exceptions ?? [] {
       exception.value = errorCode(of: exception)
       exception.mechanism?.desc = nil
       exception.mechanism?.data = nil
