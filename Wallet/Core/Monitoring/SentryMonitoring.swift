@@ -4,6 +4,7 @@
 
 import Foundation
 import SentrySwift
+import WalletGateway
 
 enum SentryMonitoring {
   private static var appStartSampleRate: Double {
@@ -49,6 +50,16 @@ enum SentryMonitoring {
       options.beforeSendLog = { log in
         SentryLogFilter.filter(log)
       }
+    }
+  }
+
+  static func report(_ failure: GatewayFailure) {
+    let error = NSError(domain: "GatewayRequestFailed", code: failure.statusCode)
+    SentrySDK.capture(error: error) { scope in
+      scope.setTag(value: failure.operationID, key: "gateway.operation")
+      scope.setTag(value: failure.traceId, key: "gateway.trace_id")
+      scope.setTag(value: String(failure.statusCode), key: "http.status_code")
+      scope.setFingerprint(["gateway", failure.operationID, String(failure.statusCode)])
     }
   }
 }

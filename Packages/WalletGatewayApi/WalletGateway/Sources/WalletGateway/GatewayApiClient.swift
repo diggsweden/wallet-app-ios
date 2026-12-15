@@ -15,6 +15,7 @@ public struct GatewayApiClient: GatewayApi {
     apiKey: String,
     baseUrl: URL,
     deviceInfo: DeviceInfo,
+    onServerError: @escaping @Sendable (GatewayFailure) -> Void = { _ in },
   ) {
     client = Client(
       serverURL: baseUrl,
@@ -22,7 +23,7 @@ public struct GatewayApiClient: GatewayApi {
       middlewares: [
         AuthenticationMiddleware(sessionManager: sessionManager, apiKey: apiKey),
         DeviceInfoMiddleware(deviceInfo: deviceInfo),
-        TraceContextMiddleware(),
+        TraceContextMiddleware(onServerError: onServerError),
       ],
     )
   }

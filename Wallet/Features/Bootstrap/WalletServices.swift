@@ -26,12 +26,18 @@ struct WalletServices: Sendable {
       accountIdProvider: userStore,
       baseUrl: AppConfig.apiBaseUrl,
       deviceInfo: deviceInfo,
+      onServerError: { failure in
+        SentryMonitoring.report(failure)
+      },
     )
     let gatewayApiClient = GatewayApiClient(
       sessionManager: sessionManager,
       apiKey: AppConfig.apiKey,
       baseUrl: AppConfig.apiBaseUrl,
       deviceInfo: deviceInfo,
+      onServerError: { failure in
+        SentryMonitoring.report(failure)
+      },
     )
     return Self(userStore: userStore, gatewayApiClient: gatewayApiClient)
   }

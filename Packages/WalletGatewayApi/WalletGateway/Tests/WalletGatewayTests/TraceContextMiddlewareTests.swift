@@ -5,6 +5,7 @@
 import Foundation
 import HTTPTypes
 import Testing
+import os
 
 @testable import WalletGateway
 
@@ -17,7 +18,7 @@ struct TraceContextMiddlewareTests {
   }
 
   @Test func `a request gets a W3C traceparent header`() async throws {
-    let traceparent = try await sendRequest()
+    let traceparent = try await sendRequest(status: .ok).traceparent
 
     #expect(traceparent.wholeMatch(of: #/00-[0-9a-f]{32}-[0-9a-f]{16}-01/#) != nil)
     #expect(!traceparent.contains("-00000000000000000000000000000000-"))
@@ -25,26 +26,57 @@ struct TraceContextMiddlewareTests {
   }
 
   @Test func `every request gets its own trace id`() async throws {
-    let first = try await sendRequest()
-    let second = try await sendRequest()
+    let first = try await sendRequest(status: .ok).traceparent
+    let second = try await sendRequest(status: .ok).traceparent
 
     #expect(traceId(of: first) != traceId(of: second))
   }
 
-  private func sendRequest() async throws -> String {
-    var forwarded: HTTPRequest?
-    _ = try await TraceContextMiddleware()
-      .intercept(
-        HTTPRequest(method: .get, scheme: "https", authority: "gateway.example", path: "/"),
-        body: nil,
-        baseURL: baseURL,
-        operationID: "getClientConfig",
-      ) { request, body, _ in
-        forwarded = request
-        return (HTTPResponse(status: .ok), body)
+  @Test func `a server error is reported with the request's trace id`() async throws {
+    let (traceparent, failures) = try await sendRequest(status: .serviceUnavailable)
+
+    #expect(
+      failures == [
+        GatewayFailure(
+          operationID: "getClientConfig",
+          statusCode: 503,
+          traceId: String(traceId(of: traceparent)),
+        )
+      ]
+    )
+  }
+
+  @Test(arguments: [HTTPResponse.Status.ok, .notFound, .forbidden])
+  func `a response below 500 is not reported`(status: HTTPResponse.Status) async throws {
+    let failures = try await sendRequest(status: status).failures
+
+    #expect(failures.isEmpty)
+  }
+
+  private func sendRequest(
+    status: HTTPResponse.Status
+  ) async throws -> (traceparent: String, failures: [GatewayFailure]) {
+    let reported = OSAllocatedUnfairLock(initialState: [GatewayFailure]())
+    let middleware = TraceContextMiddleware { failure in
+      reported.withLock { failures in
+        failures.append(failure)
       }
+    }
+    var forwarded: HTTPRequest?
+    _ = try await middleware.intercept(
+      HTTPRequest(method: .get, scheme: "https", authority: "gateway.example", path: "/"),
+      body: nil,
+      baseURL: baseURL,
+      operationID: "getClientConfig",
+    ) { request, body, _ in
+      forwarded = request
+      return (HTTPResponse(status: status), body)
+    }
     let request = try #require(forwarded)
-    return try #require(request.headerFields[try #require(HTTPField.Name("traceparent"))])
+    let traceparent = try #require(
+      request.headerFields[try #require(HTTPField.Name("traceparent"))]
+    )
+    return (traceparent, reported.withLock { failures in failures })
   }
 
   private func traceId(of traceparent: String) -> Substring {

@@ -17,7 +17,6 @@ struct SentryEventFilterTests {
     event.modules = ["SomeModule": "1.0"]
     event.serverName = "Example iPhone"
     event.request = SentryRequest()
-    event.tags = ["credential": "pid"]
 
     let filtered = SentryEventFilter.filter(event)
 
@@ -26,7 +25,20 @@ struct SentryEventFilterTests {
     #expect(filtered.modules == nil)
     #expect(filtered.serverName == nil)
     #expect(filtered.request == nil)
-    #expect(filtered.tags == nil)
+  }
+
+  @Test func `only approved tags are kept`() {
+    let event = Event(level: .error)
+    event.tags = [
+      "gateway.operation": "getClientConfig",
+      "gateway.trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "http.status_code": "503",
+      "credential": "pid",
+    ]
+
+    let tags = SentryEventFilter.filter(event).tags
+
+    #expect(tags?.keys.sorted() == ["gateway.operation", "gateway.trace_id", "http.status_code"])
   }
 
   @Test func `the transaction name of an error event is removed`() {

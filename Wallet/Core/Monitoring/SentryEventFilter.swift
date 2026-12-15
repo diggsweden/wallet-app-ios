@@ -45,13 +45,22 @@ enum SentryEventFilter {
     "flags": ["values"],
   ]
 
+  private static let allowedTags: Set<String> = [
+    "gateway.operation",
+    "gateway.trace_id",
+    "http.status_code",
+  ]
+
   static func filter(_ event: Event) -> Event {
     event.message = nil
     event.extra = nil
     event.modules = nil
     event.serverName = nil
     event.request = nil
-    event.tags = nil
+    event.tags = event.tags?
+      .filter { key, _ in
+        allowedTags.contains(key)
+      }
     if event.type != "transaction" {
       event.transaction = nil
     }

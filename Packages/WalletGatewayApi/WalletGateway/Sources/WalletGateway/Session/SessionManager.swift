@@ -18,6 +18,7 @@ public final actor SessionManager {
     accountIdProvider: any AccountIdProvider,
     baseUrl: URL,
     deviceInfo: DeviceInfo,
+    onServerError: @escaping @Sendable (GatewayFailure) -> Void = { _ in },
   ) {
     self.signingProvider = signingProvider
     self.accountIdProvider = accountIdProvider
@@ -26,7 +27,7 @@ public final actor SessionManager {
       transport: URLSessionTransport(),
       middlewares: [
         DeviceInfoMiddleware(deviceInfo: deviceInfo),
-        TraceContextMiddleware(),
+        TraceContextMiddleware(onServerError: onServerError),
       ],
     )
   }
