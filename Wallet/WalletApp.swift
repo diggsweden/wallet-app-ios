@@ -10,6 +10,7 @@ import UIComponents
 @main
 struct WalletApp: App {
   init() {
+    SentryMonitoring.start()
     DesignSystem.registerFonts()
     SDImageCodersManager.shared.addCoder(SDImageAWebPCoder.shared)
   }

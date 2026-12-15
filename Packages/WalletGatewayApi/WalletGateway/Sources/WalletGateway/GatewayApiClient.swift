@@ -22,6 +22,7 @@ public struct GatewayApiClient: GatewayApi {
       middlewares: [
         AuthenticationMiddleware(sessionManager: sessionManager, apiKey: apiKey),
         DeviceInfoMiddleware(deviceInfo: deviceInfo),
+        TraceContextMiddleware(),
       ],
     )
   }

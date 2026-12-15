@@ -1,5 +1,5 @@
 {
-  "originHash" : "9f3fa98e41f1c4667198d0b6872678c133b3b075f62402cf945b98813753ab67",
+  "originHash" : "09af8a2a275b5e493378fabd88bccb7519d77a58efec5a5e23c36eceb375afc5",
   "pins" : [
     {
       "identity" : "cryptoswift",
@@ -107,6 +107,15 @@
       "state" : {
         "revision" : "bcd6dd8e615ce243eab7097f213c8c4b39305a2e",
         "version" : "0.24.0"
+      }
+    },
+    {
+      "identity" : "sentry-cocoa",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/getsentry/sentry-cocoa.git",
+      "state" : {
+        "revision" : "4053467f0f37ed29ca8ba8c8e7e00775d10a2966",
+        "version" : "9.37.0"
       }
     },
     {

@@ -24,7 +24,10 @@ public final actor SessionManager {
     client = Client(
       serverURL: baseUrl,
       transport: URLSessionTransport(),
-      middlewares: [DeviceInfoMiddleware(deviceInfo: deviceInfo)],
+      middlewares: [
+        DeviceInfoMiddleware(deviceInfo: deviceInfo),
+        TraceContextMiddleware(),
+      ],
     )
   }
 

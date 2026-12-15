@@ -45,6 +45,9 @@ packages:
   SDWebImageWebPCoder:
     url: https://github.com/SDWebImage/SDWebImageWebPCoder.git
     exactVersion: 0.15.0
+  Sentry:
+    url: https://github.com/getsentry/sentry-cocoa.git
+    exactVersion: 9.37.0
   swift-snapshot-testing:
     url: https://github.com/pointfreeco/swift-snapshot-testing.git
     from: 1.19.7
@@ -124,6 +127,8 @@ targets:
         product: SDWebImageSwiftUI
       - package: SDWebImageWebPCoder
         product: SDWebImageWebPCoder
+      - package: Sentry
+        product: SentrySPM
       - package: DesignSystem
         product: DesignSystem
       - package: CredentialInterfaces

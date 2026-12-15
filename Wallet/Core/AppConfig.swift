@@ -25,4 +25,18 @@ enum AppConfig {
   static var apiKey: String {
     Bundle.main.object(forInfoDictionaryKey: "API_KEY") as? String ?? ""
   }
+
+  static let sentryDsn =
+    // swiftlint:disable:next line_length
+    "https://3b2f6d34b6388fa225e6d7c8c8b73f91@o4512605861838848.ingest.de.sentry.io/4512605908172880"
+
+  static var sentryEnvironment: String {
+    #if LOCALHOST
+      "localhost"
+    #elseif DEBUG
+      "debug"
+    #else
+      "release"
+    #endif
+  }
 }
