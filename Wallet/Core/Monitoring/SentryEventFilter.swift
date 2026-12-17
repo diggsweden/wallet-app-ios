@@ -46,6 +46,8 @@ enum SentryEventFilter {
   ]
 
   private static let allowedTags: Set<String> = [
+    "flow",
+    "flow.step",
     "gateway.operation",
     "gateway.trace_id",
     "http.status_code",

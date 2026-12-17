@@ -30,6 +30,8 @@ struct SentryEventFilterTests {
   @Test func `only approved tags are kept`() {
     let event = Event(level: .error)
     event.tags = [
+      "flow": "presentation",
+      "flow.step": "submit",
       "gateway.operation": "getClientConfig",
       "gateway.trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
       "http.status_code": "503",
@@ -38,7 +40,15 @@ struct SentryEventFilterTests {
 
     let tags = SentryEventFilter.filter(event).tags
 
-    #expect(tags?.keys.sorted() == ["gateway.operation", "gateway.trace_id", "http.status_code"])
+    #expect(
+      tags?.keys.sorted() == [
+        "flow",
+        "flow.step",
+        "gateway.operation",
+        "gateway.trace_id",
+        "http.status_code",
+      ]
+    )
   }
 
   @Test func `the transaction name of an error event is removed`() {

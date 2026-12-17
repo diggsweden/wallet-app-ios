@@ -5,8 +5,16 @@
 import Foundation
 import SentrySwift
 import WalletGateway
+import WalletGatewayInterface
+import WalletNetworking
 
 enum SentryMonitoring {
+  enum Flow: String {
+    case onboarding
+    case issuance
+    case presentation
+  }
+
   private static var appStartSampleRate: Double {
     #if DEBUG
       1.0
@@ -50,6 +58,29 @@ enum SentryMonitoring {
       options.beforeSendLog = { log in
         SentryLogFilter.filter(log)
       }
+    }
+  }
+
+  static func report(_ error: Error, flow: Flow, step: String) {
+    SentrySDK.capture(error: error) { scope in
+      scope.setTag(value: flow.rawValue, key: "flow")
+      scope.setTag(value: step, key: "flow.step")
+      if let statusCode = statusCode(of: error) {
+        scope.setTag(value: String(statusCode), key: "http.status_code")
+      }
+    }
+  }
+
+  static func statusCode(of error: Error) -> Int? {
+    switch error {
+      case let GatewayError.problem(details), let SessionError.problem(details):
+        details.status
+
+      case let HTTPError.http(response, _):
+        response.statusCode
+
+      default:
+        nil
     }
   }
 

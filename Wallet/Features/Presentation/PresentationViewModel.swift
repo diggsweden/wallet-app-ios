@@ -91,6 +91,7 @@ final class PresentationViewModel {
       verifierUiModel = resolved.verifierUiModel
       phase = .review
     } catch {
+      SentryMonitoring.report(error, flow: .presentation, step: "resolve")
       phase = .error(CaughtError(error))
     }
   }
@@ -143,6 +144,7 @@ final class PresentationViewModel {
       }
       return submission.redirectUrl
     } catch {
+      SentryMonitoring.report(error, flow: .presentation, step: "submit")
       phase = .pin
       sendError = true
       return nil
