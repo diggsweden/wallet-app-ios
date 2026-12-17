@@ -13,9 +13,9 @@ struct ThemeModifier: ViewModifier {
     return
       content
       .environment(\.theme, theme)
-      .environment(\.font, defaultTextStyle.metrics.font)
       .textStyle(defaultTextStyle)
-      .background(theme.colors.background)
+      .tint(theme.colors.actionPrimary)
+      .background(theme.colors.backgroundPage)
       .foregroundStyle(theme.colors.textPrimary)
   }
 }

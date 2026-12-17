@@ -16,7 +16,7 @@ struct PresentationClaimRowView: View {
       if let displayName = claim.displayName {
         Text(displayName)
           .textStyle(.label)
-          .foregroundStyle(theme.colors.onSurface)
+          .foregroundStyle(theme.colors.textPrimary)
       }
 
       valueView
@@ -44,7 +44,7 @@ private extension PresentationClaimRowView {
       case .null:
         Text(text(for: claim.value))
           .textStyle(.bodyMedium)
-          .foregroundStyle(theme.colors.textInformation)
+          .foregroundStyle(theme.colors.textSecondary)
 
       case let .object(parts):
         VStack(alignment: .leading, spacing: Constants.objectSpacing) {

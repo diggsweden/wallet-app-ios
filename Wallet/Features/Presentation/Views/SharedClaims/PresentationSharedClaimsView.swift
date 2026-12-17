@@ -78,7 +78,7 @@ private extension PresentationSharedClaimsView {
 
       Text(subtitle)
         .textStyle(.body)
-        .foregroundStyle(theme.colors.textInformation)
+        .foregroundStyle(theme.colors.textSecondary)
         .padding(.horizontal, Constants.subtitleHorizontalPadding)
     }
     .multilineTextAlignment(.center)

@@ -32,7 +32,7 @@ public struct CredentialView: View {
     .padding(20)
     .background(theme.colors.backgroundPage, in: shape)
     .overlay(
-      shape.stroke(theme.colors.stroke, lineWidth: 1)
+      shape.stroke(theme.colors.borderStrong, lineWidth: 1)
     )
     .clipShape(shape)
   }

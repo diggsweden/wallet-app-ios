@@ -19,14 +19,13 @@ struct DashboardView: View {
     SoftEdgeScrollView {
       VStack(
         alignment: .center,
-        spacing: Constants.parentStackPadding,
+        spacing: WalletTokens.Components.Dashboard.sectionGap,
       ) {
         WalletTitleView()
           .padding(.top, 20)
 
         if let pid {
           PidCardView(credential: pid)
-            .padding(5)
         }
 
         if !credentials.isEmpty {
@@ -36,13 +35,14 @@ struct DashboardView: View {
           ) {
             Text("Handlingar")
               .textStyle(.h2)
+              .foregroundStyle(theme.colors.dashboard.title)
             ForEach(credentials, id: \.self) { credential in
               DocumentCardView(credential: credential)
             }
           }
         }
       }
-      .padding(.horizontal, theme.horizontalPadding)
+      .padding(.horizontal, WalletTokens.Components.Dashboard.padding)
     }
     .toolbar {
       ToolbarItem(placement: .topBarTrailing) {
@@ -72,14 +72,13 @@ struct DashboardView: View {
     ) {
       router.presentedFullScreenCover = .camera
     }
-    .background(.clear)
+    .background(theme.colors.dashboard.background)
     .navigationBarTitleDisplayMode(.inline)
   }
 }
 
 private extension DashboardView {
   enum Constants {
-    static let parentStackPadding: CGFloat = 30
     static let credentialsStackPadding: CGFloat = 20
     static let qrCodeButtonPadding: CGFloat = 84
   }

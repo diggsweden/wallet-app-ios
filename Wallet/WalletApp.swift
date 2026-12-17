@@ -18,9 +18,9 @@ struct WalletApp: App {
     WindowGroup {
       BootstrapView()
         .withWindowBridge
-        .themed
         .withOrientation
         .withToast
+        .themed
     }
   }
 }

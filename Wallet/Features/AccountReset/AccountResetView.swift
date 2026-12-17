@@ -32,7 +32,7 @@ struct AccountResetView: View {
               "Appen är under utveckling. En uppdatering gjorde att din plånbok behövde återställas"
             )
             .textStyle(.body)
-            .foregroundStyle(theme.colors.textInformation)
+            .foregroundStyle(theme.colors.textSecondary)
           }
           .multilineTextAlignment(.center)
 
@@ -50,7 +50,7 @@ struct AccountResetView: View {
         accessibilityHint: "Fortsätt till registreringen",
         action: onAcknowledge,
       )
-      .background(theme.colors.background.ignoresSafeArea())
+      .background(theme.colors.backgroundPage.ignoresSafeArea())
       .onAppear {
         withAnimation(
           .easeInOut(duration: Constants.arrowRotationDuration)
@@ -102,10 +102,10 @@ private extension AccountResetView {
   var illustration: some View {
     Image(systemName: "wallet.bifold")
       .textStyle(.h1)
-      .foregroundStyle(theme.colors.onSurface)
+      .foregroundStyle(theme.colors.textPrimary)
       .background {
         Circle()
-          .foregroundStyle(theme.colors.primaryAccent)
+          .foregroundStyle(theme.colors.actionSubtle)
           .frame(
             width: Constants.illustrationSize,
             height: Constants.illustrationSize,
@@ -114,18 +114,18 @@ private extension AccountResetView {
       .overlay {
         Image(systemName: "arrow.clockwise")
           .textStyle(.bodyLarge)
-          .foregroundStyle(theme.colors.onPrimary)
+          .foregroundStyle(theme.colors.action.foreground)
           .frame(
             width: Constants.arrowSize,
             height: Constants.arrowSize,
           )
           .rotationEffect(.degrees(arrowRotationAngle))
           .scaleEffect(arrowScaleEffect)
-          .background(theme.colors.button, in: Circle())
+          .background(theme.colors.action.background, in: Circle())
           .overlay {
             Circle()
               .stroke(
-                theme.colors.background,
+                theme.colors.backgroundPage,
                 lineWidth: Constants.arrowBorderWidth,
               )
           }
@@ -141,7 +141,7 @@ private extension AccountResetView {
     HStack(alignment: .top, spacing: Constants.detailsStackSpacing) {
       Image(systemName: "iphone")
         .textStyle(.h2)
-        .foregroundStyle(theme.colors.onSurface)
+        .foregroundStyle(theme.colors.textPrimary)
         .accessibilityHidden(true)
 
       VStack(alignment: .leading, spacing: Constants.detailsTextSpacing) {
@@ -150,13 +150,13 @@ private extension AccountResetView {
 
         Text("Dina uppgifter och dokument har raderats.")
           .textStyle(.bodySmall)
-          .foregroundStyle(theme.colors.onSurface)
+          .foregroundStyle(theme.colors.textPrimary)
       }
       .frame(maxWidth: .infinity, alignment: .leading)
     }
     .padding(Constants.detailsPadding)
     .background(
-      theme.colors.primaryAccent,
+      theme.colors.actionSubtle,
       in: RoundedRectangle(cornerRadius: Constants.detailsCornerRadius),
     )
     .accessibilityElement(children: .combine)

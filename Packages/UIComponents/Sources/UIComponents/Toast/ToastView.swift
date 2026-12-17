@@ -22,7 +22,6 @@ struct ToastView: View {
       HStack(alignment: .top, spacing: 20) {
         Image(systemName: icon)
           .font(.system(size: 30))
-          .foregroundStyle(accentColor)
           .accessibilityHidden(true)
         Text(toast.title)
           .textStyle(.h5)
@@ -34,7 +33,7 @@ struct ToastView: View {
         }
         .buttonStyle(.plain)
       }
-      .foregroundStyle(Theme.light.colors.textPrimary)
+      .foregroundStyle(accentColor)
     }
     .padding(.vertical, 15)
     .padding(.horizontal, 20)
@@ -65,19 +64,19 @@ struct ToastView: View {
 
   private var background: Color {
     switch toast.type {
-      case .info: theme.colors.info
-      case .success: theme.colors.success
-      case .warning: theme.colors.warning
-      case .error: theme.colors.error
+      case .info: theme.colors.statusInfoBackground
+      case .success: theme.colors.statusSuccessBackground
+      case .warning: theme.colors.statusWarningBackground
+      case .error: theme.colors.statusErrorBackground
     }
   }
 
   private var accentColor: Color {
     switch toast.type {
-      case .info: theme.colors.infoInverse
-      case .success: theme.colors.successInverse
-      case .warning: theme.colors.warningInverse
-      case .error: Theme.light.colors.errorInverse
+      case .info: theme.colors.statusInfoForeground
+      case .success: theme.colors.statusSuccessForeground
+      case .warning: theme.colors.statusWarningForeground
+      case .error: theme.colors.statusErrorForeground
     }
   }
 }

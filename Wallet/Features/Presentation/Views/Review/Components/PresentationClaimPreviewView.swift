@@ -17,14 +17,14 @@ struct PresentationClaimPreviewView: View {
         if let displayName = claim.displayName {
           Text(displayName)
             .textStyle(.bodySmall)
-            .foregroundStyle(theme.colors.textInformation)
+            .foregroundStyle(theme.colors.textSecondary)
         }
       }
 
       if hiddenClaimCount > .zero {
         Text("+ \(hiddenClaimCount) till")
           .textStyle(.labelLarge)
-          .foregroundStyle(theme.colors.linkAccent)
+          .foregroundStyle(theme.colors.actionPrimary)
       }
     }
   }

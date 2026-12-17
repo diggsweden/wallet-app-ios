@@ -86,7 +86,7 @@ private extension PresentationOptionalClaimListView {
 
       Text(credential.name ?? "Dokument")
         .textStyle(.h6)
-        .foregroundStyle(theme.colors.textInformation)
+        .foregroundStyle(theme.colors.textSecondary)
         .accessibilityAddTraits(.isHeader)
     }
   }

@@ -30,9 +30,9 @@ public struct PinPromptView: View {
       VStack(spacing: Constants.textSpacing) {
         Image(systemName: "lock.fill")
           .font(.system(size: Constants.iconSize, weight: .semibold))
-          .foregroundStyle(theme.colors.onSurface)
+          .foregroundStyle(theme.colors.textPrimary)
           .frame(width: Constants.iconContainerSize, height: Constants.iconContainerSize)
-          .background(theme.colors.primaryAccent, in: Circle())
+          .background(theme.colors.actionSubtle, in: Circle())
           .accessibilityHidden(true)
           .padding(.bottom, Constants.iconBottomPadding)
 
@@ -44,7 +44,7 @@ public struct PinPromptView: View {
 
         Text(subtitle)
           .textStyle(.bodyLarge)
-          .foregroundStyle(theme.colors.textInformation)
+          .foregroundStyle(theme.colors.textSecondary)
       }
       .multilineTextAlignment(.center)
 

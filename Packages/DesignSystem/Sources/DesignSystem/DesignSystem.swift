@@ -13,12 +13,10 @@ public enum DesignSystem {
   }
 
   private static let fontsRegistered: Void = {
-    for name in ["Ubuntu-Regular", "Ubuntu-Bold", "Ubuntu-Medium"] {
-      guard let url = Bundle.module.url(forResource: name, withExtension: "ttf") else {
-        assertionFailure("DesignSystem: missing bundled font \(name).ttf")
-        continue
-      }
-      CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+    guard let url = Bundle.module.url(forResource: "Inter", withExtension: "ttf") else {
+      assertionFailure("DesignSystem: missing bundled font Inter.ttf")
+      return
     }
+    CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
   }()
 }

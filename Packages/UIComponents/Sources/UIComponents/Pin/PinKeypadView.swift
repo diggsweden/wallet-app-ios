@@ -91,14 +91,14 @@ private extension PinKeypadView {
         if dynamicTypeSize <= .xLarge {
           Text(key.letters)
             .textStyle(.caption)
-            .foregroundStyle(theme.colors.textInformation)
+            .foregroundStyle(theme.colors.textSecondary)
         }
       }
       .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
     .buttonStyle(
       PinButtonStyle(
-        background: theme.colors.primaryAccent,
+        background: theme.colors.actionSubtle,
         highlight: theme.colors.textPrimary,
       )
     )
@@ -112,7 +112,7 @@ private extension PinKeypadView {
     } label: {
       Image(systemName: "delete.backward")
         .font(.system(size: Constants.iconSize))
-        .foregroundStyle(isDeleteEnabled ? theme.colors.textPrimary : theme.colors.iconDisabled)
+        .foregroundStyle(isDeleteEnabled ? theme.colors.textPrimary : theme.colors.textSecondary)
     }
     .buttonStyle(PinButtonStyle(background: .clear, highlight: theme.colors.textPrimary))
     .disabled(!isDeleteEnabled)
@@ -126,12 +126,14 @@ private extension PinKeypadView {
     } label: {
       Image(systemName: "arrow.right")
         .font(.system(size: Constants.iconSize, weight: .semibold))
-        .foregroundStyle(theme.colors.onPrimary)
+        .foregroundStyle(theme.colors.action.foreground)
     }
     .buttonStyle(
       PinButtonStyle(
-        background: theme.colors.button.opacity(isSubmitEnabled ? 1 : Constants.disabledOpacity),
-        highlight: theme.colors.onPrimary,
+        background: theme.colors.action.background.opacity(
+          isSubmitEnabled ? 1 : Constants.disabledOpacity
+        ),
+        highlight: theme.colors.action.foreground,
       )
     )
     .disabled(!isSubmitEnabled)

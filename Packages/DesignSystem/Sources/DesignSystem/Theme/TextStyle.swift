@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: EUPL-1.2
 
 import SwiftUI
+import WalletDesignTokens
 
 struct TextMetrics {
   let font: Font
@@ -26,90 +27,40 @@ public enum TextStyle: Sendable {
     bodyMedium
 
   var metrics: TextMetrics {
-    switch self {
-      case .h1:
-        TextMetrics(
-          font: .custom("Ubuntu-Bold", size: 32, relativeTo: .largeTitle),
-          lineHeightFactor: nil,
-        )
+    let (typography, relativeTo): (WalletTokens.Typography, Font.TextStyle) =
+      switch self {
+        case .h1: (.display, .largeTitle)
+        case .h2: (.heading, .title)
+        case .h3, .h4: (.subtitle, .title3)
+        case .h5: (.body, .headline)
+        case .h6, .label: (.small, .footnote)
+        case .body, .bodyLarge, .bodyMedium: (.body, .body)
+        case .bodySmall: (.small, .body)
+        case .caption: (.caption, .caption)
+        case .caption2: (.caption, .caption2)
+        case .labelLarge: (.body, .subheadline)
+      }
 
-      case .h2:
-        TextMetrics(
-          font: .custom("Ubuntu-Bold", size: 24, relativeTo: .title),
-          lineHeightFactor: nil,
-        )
+    let weight: Font.Weight =
+      switch self {
+        case .h5, .h6, .label, .labelLarge, .bodyMedium: .semibold
+        default: typography.fontWeight
+      }
 
-      case .h3:
-        TextMetrics(
-          font: .custom("Ubuntu-Bold", size: 20, relativeTo: .title3),
-          lineHeightFactor: nil,
-        )
+    return TextMetrics(
+      font: .custom(typography.family, size: typography.size, relativeTo: relativeTo)
+        .weight(weight),
+      lineHeightFactor: typography.lineHeightFactor,
+    )
+  }
+}
 
-      case .h4:
-        TextMetrics(
-          font: .custom("Ubuntu-Bold", size: 18, relativeTo: .title3),
-          lineHeightFactor: nil,
-        )
-
-      case .h5:
-        TextMetrics(
-          font: .custom("Ubuntu-Bold", size: 16, relativeTo: .title3),
-          lineHeightFactor: nil,
-        )
-
-      case .h6:
-        TextMetrics(
-          font: .custom("Ubuntu-Bold", size: 14, relativeTo: .title3),
-          lineHeightFactor: 1.142,
-        )
-
-      case .body:
-        TextMetrics(
-          font: .custom("Ubuntu-Regular", size: 16, relativeTo: .body),
-          lineHeightFactor: 1.5,
-        )
-
-      case .bodyLarge:
-        TextMetrics(
-          font: .custom("Ubuntu-Regular", size: 18, relativeTo: .body),
-          lineHeightFactor: 1.777,
-        )
-
-      case .bodySmall:
-        TextMetrics(
-          font: .custom("Ubuntu-Regular", size: 14, relativeTo: .body),
-          lineHeightFactor: 1.428,
-        )
-
-      case .caption:
-        TextMetrics(
-          font: .custom("Ubuntu-Regular", size: 12, relativeTo: .caption),
-          lineHeightFactor: nil,
-        )
-
-      case .caption2:
-        TextMetrics(
-          font: .custom("Ubuntu-Regular", size: 10, relativeTo: .caption2),
-          lineHeightFactor: nil,
-        )
-
-      case .label:
-        TextMetrics(
-          font: .custom("Ubuntu-Medium", size: 13, relativeTo: .footnote),
-          lineHeightFactor: 1.384,
-        )
-
-      case .labelLarge:
-        TextMetrics(
-          font: .custom("Ubuntu-Medium", size: 15, relativeTo: .subheadline),
-          lineHeightFactor: 1.333,
-        )
-
-      case .bodyMedium:
-        TextMetrics(
-          font: .custom("Ubuntu-Medium", size: 17, relativeTo: .body),
-          lineHeightFactor: 1.294,
-        )
+private extension WalletTokens.Typography {
+  var fontWeight: Font.Weight {
+    switch weight {
+      case 700: .bold
+      case 600: .semibold
+      default: .regular
     }
   }
 }
