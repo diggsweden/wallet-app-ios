@@ -61,7 +61,7 @@ private extension PinView {
       ForEach(0 ..< Constants.pinLength, id: \.self) { index in
         PinDot(
           filled: index < pin.count,
-          color: theme.colors.buttonSecondaryHover,
+          color: theme.colors.actionPrimary,
           size: Constants.dotSize,
         )
       }

@@ -35,7 +35,7 @@ struct PresentationOptionalCardView: View {
     .overlay {
       RoundedRectangle(cornerRadius: Constants.cornerRadius)
         .stroke(
-          theme.colors.borderDashed,
+          theme.colors.borderStrong,
           style: StrokeStyle(
             lineWidth: Constants.borderWidth,
             dash: [Constants.dashLength, Constants.dashGap],
@@ -56,7 +56,7 @@ private extension PresentationOptionalCardView {
       Image(systemName: "plus.circle.fill")
         .font(.system(size: Constants.iconSize))
         .symbolRenderingMode(.palette)
-        .foregroundStyle(theme.colors.textPrimary, theme.colors.backgroundDisabled)
+        .foregroundStyle(theme.colors.textPrimary, theme.colors.surfaceSubtle)
         .accessibilityHidden(true)
 
       VStack(alignment: .leading, spacing: Constants.titleSpacing) {
@@ -71,10 +71,10 @@ private extension PresentationOptionalCardView {
 
       Text("\(selectedItems.count) av \(items.count)")
         .textStyle(.bodySmall)
-        .foregroundStyle(theme.colors.textInformation)
+        .foregroundStyle(theme.colors.textSecondary)
 
       Image(systemName: "chevron.down")
-        .foregroundStyle(theme.colors.textInformation)
+        .foregroundStyle(theme.colors.textSecondary)
         .rotationEffect(.degrees(isExpanded ? Constants.chevronRotation : .zero))
         .padding(.top, Constants.chevronTopPadding)
         .accessibilityHidden(true)
@@ -89,7 +89,7 @@ private extension PresentationOptionalCardView {
     if selectedItems.isEmpty {
       Text("Inga valda")
         .textStyle(.bodySmall)
-        .foregroundStyle(theme.colors.textInformation)
+        .foregroundStyle(theme.colors.textSecondary)
     } else {
       PresentationClaimPreviewView(
         claims: selectedItems.flatMap(\.credentialUiModel.claims)

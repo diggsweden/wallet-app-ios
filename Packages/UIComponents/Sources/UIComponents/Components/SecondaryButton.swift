@@ -40,15 +40,15 @@ public struct SecondaryButton: View {
       .padding(.horizontal, 20)
       .frame(maxWidth: maxWidth)
       .background(
-        .white.opacity(isEnabled ? 1 : 0.5),
+        theme.colors.surfaceDefault.opacity(isEnabled ? 1 : 0.5),
         in: RoundedRectangle(cornerRadius: theme.cornerRadius),
       )
-      .foregroundStyle(theme.colors.primary)  // TODO: Use correct token
+      .foregroundStyle(theme.colors.actionPrimary)
     }
     .buttonStyle(.plain)
     .overlay(
       RoundedRectangle(cornerRadius: theme.cornerRadius)
-        .stroke(theme.colors.primary, lineWidth: 2)  // TODO: Use correct token
+        .stroke(theme.colors.actionPrimary, lineWidth: 2)
     )
   }
 }

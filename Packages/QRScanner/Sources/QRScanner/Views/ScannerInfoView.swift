@@ -21,7 +21,7 @@ struct ScannerInfoView: View {
         .padding(.horizontal, theme.horizontalPadding)
         .padding(.bottom, Constants.contentVerticalPadding)
       }
-      .background(theme.colors.background.ignoresSafeArea())
+      .background(theme.colors.backgroundPage.ignoresSafeArea())
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
           Button {
@@ -57,12 +57,12 @@ private extension ScannerInfoView {
     VStack(spacing: Constants.headingStackSpacing) {
       Image(systemName: "qrcode.viewfinder")
         .textStyle(.h1)
-        .foregroundStyle(theme.colors.onSurface)
+        .foregroundStyle(theme.colors.textPrimary)
         .frame(
           width: Constants.illustrationSize,
           height: Constants.illustrationSize,
         )
-        .background(theme.colors.primaryAccent, in: Circle())
+        .background(theme.colors.actionSubtle, in: Circle())
         .accessibilityHidden(true)
 
       Text("Skanna en QR-kod")
@@ -71,7 +71,7 @@ private extension ScannerInfoView {
 
       Text("Med kameran kan du legitimera dig, dela uppgifter och lägga till dokument i plånboken.")
         .textStyle(.body)
-        .foregroundStyle(theme.colors.textInformation)
+        .foregroundStyle(theme.colors.textSecondary)
     }
     .multilineTextAlignment(.center)
   }
@@ -94,7 +94,7 @@ private extension ScannerInfoView {
       .padding(Constants.cardPadding)
       .frame(maxWidth: .infinity, alignment: .leading)
       .background(
-        theme.colors.primaryAccent,
+        theme.colors.actionSubtle,
         in: RoundedRectangle(cornerRadius: Constants.cardCornerRadius),
       )
     }
@@ -110,7 +110,7 @@ private extension ScannerInfoView {
     .padding(Constants.cardPadding)
     .frame(maxWidth: .infinity, alignment: .leading)
     .background(
-      theme.colors.secondaryAccent,
+      theme.colors.surfaceSubtle,
       in: RoundedRectangle(cornerRadius: Constants.cardCornerRadius),
     )
   }
@@ -155,7 +155,7 @@ private extension ScannerInfoView {
     HStack(alignment: .top, spacing: Constants.rowSpacing) {
       Image(systemName: systemImage)
         .textStyle(.h3)
-        .foregroundStyle(theme.colors.onSurface)
+        .foregroundStyle(theme.colors.textPrimary)
         .frame(width: Constants.iconWidth)
         .accessibilityHidden(true)
 
@@ -165,7 +165,7 @@ private extension ScannerInfoView {
 
         Text(LocalizedStringKey(detail))
           .textStyle(.bodySmall)
-          .foregroundStyle(theme.colors.onSurface)
+          .foregroundStyle(theme.colors.textPrimary)
       }
       .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -176,7 +176,7 @@ private extension ScannerInfoView {
     HStack(alignment: .firstTextBaseline, spacing: Constants.rowSpacing) {
       Image(systemName: systemImage)
         .textStyle(.body)
-        .foregroundStyle(theme.colors.linkPrimary)
+        .foregroundStyle(theme.colors.actionPrimary)
         .frame(width: Constants.iconWidth)
         .accessibilityHidden(true)
 

@@ -20,15 +20,17 @@ struct DocumentCardView: View {
           .resizable()
           .scaledToFit()
           .frame(width: 29)
-          .foregroundStyle(.white)
           .accessibilityHidden(true)
         Text(credential.displayData?.name ?? "Dokument")
           .textStyle(.h4)
-          .foregroundStyle(.white)
       }
-      .padding(20)
+      .foregroundStyle(theme.colors.credential.foreground)
+      .padding(WalletTokens.Components.Credential.padding)
       .frame(maxWidth: .infinity, alignment: .leading)
-      .background(theme.colors.layerAccent, in: RoundedRectangle(cornerRadius: theme.cornerRadius))
+      .background(
+        theme.colors.credential.background,
+        in: RoundedRectangle(cornerRadius: WalletTokens.Components.Credential.radius),
+      )
     }
   }
 }

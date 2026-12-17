@@ -23,13 +23,13 @@ public struct PrimaryProgressView: View {
       .overlay(alignment: .leading) {
         GeometryReader { proxy in
           rectangle
-            .stroke(theme.colors.stroke, lineWidth: 0.2)
-            .fill(theme.colors.layerAccent)
+            .stroke(theme.colors.borderStrong, lineWidth: 0.2)
+            .fill(theme.colors.actionPrimary)
             .frame(width: proxy.size.width * finalValue)
         }
       }
       .overlay {
-        rectangle.stroke(theme.colors.stroke, lineWidth: 0.2)
+        rectangle.stroke(theme.colors.borderStrong, lineWidth: 0.2)
       }
       .clipShape(rectangle)
   }

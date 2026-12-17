@@ -17,7 +17,7 @@ struct AboutView: View {
             .foregroundStyle(theme.colors.textPrimary)
         } icon: {
           Image(systemName: "number")
-            .foregroundStyle(theme.colors.linkPrimary)
+            .foregroundStyle(theme.colors.actionPrimary)
         }
         Spacer()
         Text(Bundle.main.displayVersion)

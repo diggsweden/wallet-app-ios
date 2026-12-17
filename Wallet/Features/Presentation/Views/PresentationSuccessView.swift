@@ -24,7 +24,7 @@ struct PresentationSuccessView: View {
           VStack(spacing: Constants.titleSpacing) {
             Text("Delat med")
               .textStyle(.labelLarge)
-              .foregroundStyle(theme.colors.linkAccent)
+              .foregroundStyle(theme.colors.actionPrimary)
 
             Text(verifierName)
               .textStyle(.h2)
@@ -34,7 +34,7 @@ struct PresentationSuccessView: View {
 
           Text("Fortsätt på enheten där du skannade QR-koden.")
             .textStyle(.body)
-            .foregroundStyle(theme.colors.textInformation)
+            .foregroundStyle(theme.colors.textSecondary)
         }
         .multilineTextAlignment(.center)
 
@@ -90,11 +90,11 @@ private extension PresentationSuccessView {
     } else {
       Image(systemName: "checkmark")
         .font(.system(size: Constants.checkmarkSize, weight: .semibold))
-        .foregroundStyle(theme.colors.onPrimary)
+        .foregroundStyle(theme.colors.action.foreground)
         .drawOnSymbolEffectIfPossible(isActive: !isChecked)
         .animation(reduceMotion ? nil : .snappy, value: isChecked)
         .frame(width: Constants.indicatorSize, height: Constants.indicatorSize)
-        .background(theme.colors.linkAccent, in: Circle())
+        .background(theme.colors.actionPrimary, in: Circle())
         .accessibilityHidden(true)
     }
   }
@@ -111,7 +111,7 @@ private extension PresentationSuccessView {
       )
       .overlay {
         RoundedRectangle(cornerRadius: Constants.logoCornerRadius)
-          .stroke(theme.colors.strokeDisabled, lineWidth: Constants.logoBorderWidth)
+          .stroke(theme.colors.borderSubtle, lineWidth: Constants.logoBorderWidth)
       }
       .accessibilityHidden(true)
   }
@@ -120,9 +120,9 @@ private extension PresentationSuccessView {
     Image(systemName: "checkmark.circle.fill")
       .font(.system(size: Constants.badgeSize))
       .symbolRenderingMode(.palette)
-      .foregroundStyle(theme.colors.onPrimary, theme.colors.linkAccent)
+      .foregroundStyle(theme.colors.action.foreground, theme.colors.actionPrimary)
       .padding(Constants.badgeRingWidth)
-      .background(theme.colors.background, in: Circle())
+      .background(theme.colors.backgroundPage, in: Circle())
       .scaleEffect(isChecked ? 1 : Constants.hiddenBadgeScale)
       .opacity(isChecked ? 1 : 0)
       .animation(reduceMotion ? nil : .bouncy, value: isChecked)
@@ -139,7 +139,7 @@ private extension PresentationSuccessView {
           .accessibilityHidden(true)
       }
       .textStyle(.bodyMedium)
-      .foregroundStyle(theme.colors.linkAccent)
+      .foregroundStyle(theme.colors.actionPrimary)
       .padding(.horizontal, Constants.buttonHorizontalPadding)
       .frame(minHeight: Constants.buttonMinimumHeight)
       .contentShape(Rectangle())

@@ -6,26 +6,19 @@ import DesignSystem
 import SwiftUI
 
 public struct WalletTitleView: View {
-  @Environment(\.colorScheme) private var colorScheme
+  @Environment(\.theme) private var theme
 
   public init() {}
 
   public var body: some View {
-    VStack(spacing: 14) {
+    VStack(spacing: WalletTokens.Spacing.md) {
       Text("Plånboken")
-        .font(.custom("Ubuntu-Medium", size: 40, relativeTo: .largeTitle))
-        .lineHeightIfAvailable(multiple: 1.2)
+        .textStyle(.h1)
       Text("Hela Sveriges digitala identitetsplånbok")
         .textStyle(.bodyLarge)
         .multilineTextAlignment(.center)
     }
-    .foregroundStyle(titleColor)
-  }
-}
-
-private extension WalletTitleView {
-  var titleColor: Color {
-    colorScheme == .dark ? BrandColors.brown.25 : BrandColors.brown.100
+    .foregroundStyle(theme.colors.textPrimary)
   }
 }
 

@@ -60,8 +60,8 @@ private extension CheckboxToggleView {
       .font(.system(size: Constants.indicatorSize))
       .symbolRenderingMode(.palette)
       .foregroundStyle(
-        isOn ? theme.colors.onPrimary : theme.colors.borderInteractive,
-        theme.colors.button,
+        isOn ? theme.colors.action.foreground : theme.colors.actionPrimary,
+        theme.colors.action.background,
       )
       .contentTransition(.symbolEffect(isOn ? .replace : .replace.offUp))
       .animation(.spring, value: isOn)

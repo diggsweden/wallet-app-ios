@@ -90,7 +90,7 @@ private extension SettingsView {
         } icon: {
           Image(systemName: "rectangle.portrait.and.arrow.right")
         }
-        .foregroundStyle(theme.colors.errorInverse)
+        .foregroundStyle(theme.colors.statusErrorForeground)
       }
     }
   }
@@ -119,7 +119,7 @@ private extension SettingsView {
         .foregroundStyle(theme.colors.textPrimary)
     } icon: {
       Image(systemName: systemImage)
-        .foregroundStyle(theme.colors.linkPrimary)
+        .foregroundStyle(theme.colors.actionPrimary)
     }
   }
 

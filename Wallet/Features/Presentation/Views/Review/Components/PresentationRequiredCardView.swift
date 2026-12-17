@@ -66,7 +66,7 @@ struct PresentationRequiredCardView: View {
       }
     }
     .background(
-      theme.colors.background,
+      theme.colors.backgroundPage,
       in: RoundedRectangle(cornerRadius: Constants.cornerRadius),
     )
     .clipShape(RoundedRectangle(cornerRadius: Constants.cornerRadius))
@@ -98,7 +98,7 @@ private extension PresentationRequiredCardView {
   @ContentBuilder
   var chevronView: some View {
     Image(systemName: "chevron.down")
-      .foregroundStyle(theme.colors.textInformation)
+      .foregroundStyle(theme.colors.textSecondary)
       .rotationEffect(.degrees(isExpanded ? Constants.chevronRotation : .zero))
       .padding(.top, Constants.chevronTopPadding)
       .accessibilityHidden(true)

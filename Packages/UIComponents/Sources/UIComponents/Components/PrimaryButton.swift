@@ -40,10 +40,10 @@ public struct PrimaryButton: View {
       .padding(.horizontal, 20)
       .frame(maxWidth: maxWidth)
       .background(
-        theme.colors.button.opacity(isEnabled ? 1 : 0.5),
+        theme.colors.action.background.opacity(isEnabled ? 1 : 0.5),
         in: RoundedRectangle(cornerRadius: theme.cornerRadius),
       )
-      .foregroundStyle(theme.colors.onPrimary)
+      .foregroundStyle(theme.colors.action.foreground)
     }
     .buttonStyle(.plain)
   }

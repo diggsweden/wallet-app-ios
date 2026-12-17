@@ -24,7 +24,7 @@ struct PresentationLoadingView: View {
 
           Text(subtitle)
             .textStyle(.body)
-            .foregroundStyle(theme.colors.textInformation)
+            .foregroundStyle(theme.colors.textSecondary)
         }
         .multilineTextAlignment(.center)
       }

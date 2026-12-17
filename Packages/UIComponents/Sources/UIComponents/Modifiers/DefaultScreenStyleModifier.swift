@@ -16,7 +16,7 @@ struct DefaultScreenStyleModifier: ViewModifier {
       .safeAreaPadding(.bottom, hasBottomSafeArea ? 0 : minimumBottomPadding)
       .frame(maxWidth: .infinity, maxHeight: .infinity)
       .background {
-        theme.colors.background.ignoresSafeArea()
+        theme.colors.backgroundPage.ignoresSafeArea()
       }
   }
 }

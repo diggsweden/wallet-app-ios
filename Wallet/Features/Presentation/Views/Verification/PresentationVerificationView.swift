@@ -113,7 +113,7 @@ private extension PresentationVerificationView {
 
       Text("Plånboken kontrollerade mottagaren innan du fick se begäran.")
         .textStyle(.body)
-        .foregroundStyle(theme.colors.textInformation)
+        .foregroundStyle(theme.colors.textSecondary)
         .padding(.horizontal, Constants.subtitleHorizontalPadding)
     }
     .multilineTextAlignment(.center)
@@ -132,14 +132,14 @@ private extension PresentationVerificationView {
       VStack(alignment: .leading, spacing: Constants.rowTextSpacing) {
         label
           .textStyle(.label)
-          .foregroundStyle(theme.colors.onSurface)
+          .foregroundStyle(theme.colors.textPrimary)
 
         title
           .textStyle(.h4)
 
         description
           .textStyle(.bodySmall)
-          .foregroundStyle(theme.colors.textInformation)
+          .foregroundStyle(theme.colors.textSecondary)
       }
       .frame(maxWidth: .infinity, alignment: .leading)
       .padding(.top, Constants.rowTopPadding)
@@ -157,7 +157,7 @@ private extension PresentationVerificationView {
       Image(systemName: "checkmark.circle.fill")
         .font(.system(size: Constants.indicatorSize))
         .symbolRenderingMode(.palette)
-        .foregroundStyle(theme.colors.onPrimary, theme.colors.linkAccent)
+        .foregroundStyle(theme.colors.action.foreground, theme.colors.actionPrimary)
         .scaleEffect(isChecked ? 1 : Constants.hiddenIndicatorScale)
         .opacity(isChecked ? 1 : 0)
         .animation(.bouncy, value: isChecked)
@@ -177,7 +177,7 @@ private extension PresentationVerificationView {
   var encryptionView: some View {
     HStack(spacing: Constants.encryptionSpacing) {
       Image(systemName: "lock.fill")
-        .foregroundStyle(theme.colors.linkAccent)
+        .foregroundStyle(theme.colors.actionPrimary)
         .accessibilityHidden(true)
 
       Text("Krypterat hela vägen · bara \(verifierName) kan läsa det du delar")
@@ -186,7 +186,7 @@ private extension PresentationVerificationView {
     }
     .padding(Constants.encryptionPadding)
     .background(
-      theme.colors.primaryAccent,
+      theme.colors.actionSubtle,
       in: RoundedRectangle(cornerRadius: Constants.cornerRadius),
     )
   }

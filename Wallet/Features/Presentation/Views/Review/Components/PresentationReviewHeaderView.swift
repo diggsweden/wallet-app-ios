@@ -38,13 +38,13 @@ struct PresentationReviewHeaderView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
 
         Image(systemName: "chevron.right")
-          .foregroundStyle(theme.colors.linkAccent)
+          .foregroundStyle(theme.colors.actionPrimary)
           .accessibilityHidden(true)
       }
       .multilineTextAlignment(.leading)
       .padding(Constants.padding)
       .background(
-        theme.colors.primaryAccent,
+        theme.colors.actionSubtle,
         in: RoundedRectangle(cornerRadius: Constants.cornerRadius),
       )
     }
@@ -93,7 +93,7 @@ private extension PresentationReviewHeaderView {
       Text("Registrerad mottagare")
     }
     .textStyle(.labelLarge)
-    .foregroundStyle(theme.colors.linkAccent)
+    .foregroundStyle(theme.colors.actionPrimary)
   }
 
   @ContentBuilder
@@ -101,7 +101,7 @@ private extension PresentationReviewHeaderView {
     VStack(alignment: .leading, spacing: Constants.purposeStackSpacing) {
       Text("Varför de frågar")
         .textStyle(.label)
-        .foregroundStyle(theme.colors.onSurface)
+        .foregroundStyle(theme.colors.textPrimary)
 
       Text(purpose)
         .textStyle(.body)
@@ -121,7 +121,7 @@ private extension PresentationReviewHeaderView {
       )
       .overlay {
         RoundedRectangle(cornerRadius: Constants.logoCornerRadius)
-          .stroke(theme.colors.strokeDisabled, lineWidth: Constants.logoBorderWidth)
+          .stroke(theme.colors.borderSubtle, lineWidth: Constants.logoBorderWidth)
       }
       .accessibilityHidden(true)
   }

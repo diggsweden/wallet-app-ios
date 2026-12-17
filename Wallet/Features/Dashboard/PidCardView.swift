@@ -21,23 +21,24 @@ struct PidCardView: View {
           .scaledToFit()
           .frame(width: 29)
           .padding(14)
-          .background(.white, in: .circle)
-          .foregroundStyle(Theme.light.colors.textPrimary)
+          .background(theme.colors.credential.badge, in: .circle)
+          .foregroundStyle(theme.colors.credential.badgeIcon)
           .accessibilityHidden(true)
 
         VStack(alignment: .leading, spacing: 14) {
-          Text("Min ID-handling").textStyle(.h5)
+          Text("Min ID-handling").textStyle(.h3)
           Text("Uppdaterad: \(credential.issuedAt, format: .dateTime.day().month().year())")
-            .textStyle(.bodySmall)
+            .textStyle(.body)
         }
       }
       .frame(maxWidth: .infinity)
-      .padding(.vertical, 38)
+      .foregroundStyle(theme.colors.credential.foreground)
+      .padding(WalletTokens.Components.Credential.padding)
       .contentShape(Rectangle())
     }
     .background(
-      RoundedRectangle(cornerRadius: 12, style: .continuous)
-        .fill(theme.colors.pidBackground)
+      RoundedRectangle(cornerRadius: WalletTokens.Components.Credential.radius, style: .continuous)
+        .fill(theme.colors.credential.background)
     )
     .buttonStyle(.plain)
     .containerShape(Rectangle())

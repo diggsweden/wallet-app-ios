@@ -42,7 +42,9 @@ struct ClaimView: View {
           value ? "Ja" : "Nej",
           systemImage: value ? "checkmark.circle.fill" : "xmark.circle.fill",
         )
-        .foregroundStyle(value ? theme.colors.successInverse : theme.colors.errorInverse)
+        .foregroundStyle(
+          value ? theme.colors.statusSuccessForeground : theme.colors.statusErrorForeground
+        )
 
       case .null:
         Text("Ingen uppgift")
