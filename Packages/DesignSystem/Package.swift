@@ -18,13 +18,16 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(name: "WalletDesignTokens", path: "../../../wallet-design-system")
+    .package(
+      url: "git@github.com:diggsweden/wallet-design-tokens.git",
+      exact: "0.0.1",
+    )
   ],
   targets: [
     .target(
       name: "DesignSystem",
       dependencies: [
-        .product(name: "WalletDesignTokens", package: "WalletDesignTokens")
+        .product(name: "WalletDesignTokens", package: "wallet-design-tokens")
       ],
       resources: [
         .process("Resources/Fonts")

@@ -1,5 +1,5 @@
 {
-  "originHash" : "9f3fa98e41f1c4667198d0b6872678c133b3b075f62402cf945b98813753ab67",
+  "originHash" : "efe6bb0d0ba8f1a38f6ce668eb92a10e8cfe4c0bf9a49ab6f82fe2f68cbc9f2e",
   "pins" : [
     {
       "identity" : "cryptoswift",
@@ -260,6 +260,15 @@
       "state" : {
         "revision" : "af76cf3ef710b6ca5f8c05f3a31307d44a3c5828",
         "version" : "5.0.2"
+      }
+    },
+    {
+      "identity" : "wallet-design-tokens",
+      "kind" : "remoteSourceControl",
+      "location" : "git@github.com:diggsweden/wallet-design-tokens.git",
+      "state" : {
+        "revision" : "8ad84f2a20bde8296d1841cefde4119504641598",
+        "version" : "0.0.1"
       }
     },
     {
