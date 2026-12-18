@@ -10,12 +10,3 @@ struct AppError: LocalizedError {
     reason
   }
 }
-
-struct ErrorEvent: Identifiable, Equatable {
-  let id = UUID()
-  let message: String
-
-  init(_ message: String) {
-    self.message = message
-  }
-}
