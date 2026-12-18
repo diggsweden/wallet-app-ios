@@ -10,14 +10,24 @@ struct NewPackage: ParsableCommand {
     commandName: "new-package",
     abstract: "Scaffold a local Swift package under Packages/ and wire it into project.yml.",
     discussion: """
-      Creates Packages/<Name> with a library target and a test target, registers it in \
+      Creates Packages/<Group>/<Name> with a library target and a test target, registers it in \
       project.yml (packages, WalletDemo dependencies, PackageTests scheme) and regenerates \
       the Xcode project.
+
+      Layouts: 'plain' creates Sources/<Name>/<Name>.swift. 'ui-domain' creates \
+      Sources/<Name>/UI and Sources/<Name>/Domain with placeholder files. Features always \
+      use ui-domain, core may use either, design and interfaces are always plain.
       """,
   )
 
   @Argument(help: "The package name, in UpperCamelCase (e.g. Credentials).")
   var name: String
+
+  @Option(help: "The group folder under Packages/ the package belongs to.")
+  var group: PackageGroup
+
+  @Option(help: "The source layout. Defaults to ui-domain for features, plain otherwise.")
+  var layout: PackageLayout?
 
   @Option(
     name: [.short, .customLong("depends-on")],
@@ -30,16 +40,27 @@ struct NewPackage: ParsableCommand {
     guard name.wholeMatch(of: /[A-Z][A-Za-z0-9]*/) != nil else {
       throw ValidationError("Package name must be UpperCamelCase alphanumeric, got '\(name)'.")
     }
+
+    if let layout, !group.allowedLayouts.contains(layout) {
+      let allowed = group.allowedLayouts.map(\.rawValue).joined(separator: ", ")
+      throw ValidationError(
+        """
+        The \(group.rawValue) group does not support the \(layout.rawValue) layout. \
+        Allowed: \(allowed).
+        """
+      )
+    }
   }
 
   func run() throws {
     let fileManager = FileManager.default
     let repoRoot = try findRepoRoot()
     let specURL = repoRoot.appending(path: "project.yml")
-    let packageURL = repoRoot.appending(path: "Packages/\(name)")
+    let packagePath = "Packages/\(group.directory)/\(name)"
+    let packageURL = repoRoot.appending(path: packagePath)
 
     guard !fileManager.fileExists(atPath: packageURL.path) else {
-      throw NewPackageError.packageDirectoryExists(path: "Packages/\(name)")
+      throw NewPackageError.packageDirectoryExists(path: packagePath)
     }
 
     var spec = ProjectSpec(contents: try String(contentsOf: specURL, encoding: .utf8))
@@ -50,9 +71,10 @@ struct NewPackage: ParsableCommand {
 
     let template = PackageTemplate(
       name: name,
+      layout: layout ?? group.defaultLayout,
       dependencies: try resolve(dependencies, in: repoRoot.appending(path: "Packages")),
     )
-    try spec.registerPackage(named: name)
+    try spec.registerPackage(named: name, inGroup: group.directory)
 
     let files = template.files
 
@@ -71,9 +93,9 @@ struct NewPackage: ParsableCommand {
       throw error
     }
 
-    print("✓ Created Packages/\(name)")
+    print("✓ Created \(packagePath)")
     for file in files {
-      print("    Packages/\(name)/\(file.path)")
+      print("    \(packagePath)/\(file.path)")
     }
     print("✓ Registered \(name) in project.yml (packages, WalletDemo, PackageTests)")
 
@@ -83,7 +105,7 @@ struct NewPackage: ParsableCommand {
     print("✓ Regenerated Wallet.xcodeproj")
   }
 
-  private func resolve(_ names: [String], in packagesURL: URL) throws -> [LocalDependency] {
+  func resolve(_ names: [String], in packagesURL: URL) throws -> [LocalDependency] {
     let fileManager = FileManager.default
     let groups = try fileManager.contentsOfDirectory(atPath: packagesURL.path)
 
@@ -97,7 +119,11 @@ struct NewPackage: ParsableCommand {
         throw NewPackageError.unknownDependency(name: dependency)
       }
 
-      return LocalDependency(name: dependency, relativePath: "../\(path)")
+      let isInSameGroup = path == "\(group.directory)/\(dependency)"
+      return LocalDependency(
+        name: dependency,
+        relativePath: isInSameGroup ? "../\(dependency)" : "../../\(path)",
+      )
     }
   }
 
