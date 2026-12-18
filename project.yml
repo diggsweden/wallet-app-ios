@@ -82,11 +82,14 @@ packages:
     path: Packages/Interfaces/OpenId4VCInterface
     group: Packages/Interfaces
   Presentation:
-    path: Packages/Presentation
+    path: Packages/Features/Presentation
+    group: Packages/Features
   Issuance:
-    path: Packages/Issuance
+    path: Packages/Features/Issuance
+    group: Packages/Features
   QRScanner:
-    path: Packages/QRScanner
+    path: Packages/Features/QRScanner
+    group: Packages/Features
   Trust:
     path: Packages/Core/Trust
     group: Packages/Core
