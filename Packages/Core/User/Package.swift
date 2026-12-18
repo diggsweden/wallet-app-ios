@@ -18,8 +18,8 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(name: "CredentialInterfaces", path: "../Interfaces/CredentialInterfaces"),
-    .package(name: "WalletGatewayInterface", path: "../Interfaces/WalletGatewayInterface"),
+    .package(name: "CredentialInterfaces", path: "../../Interfaces/CredentialInterfaces"),
+    .package(name: "WalletGatewayInterface", path: "../../Interfaces/WalletGatewayInterface"),
   ],
   targets: [
     .target(

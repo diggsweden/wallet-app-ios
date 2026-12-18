@@ -7,7 +7,7 @@
 set -euo pipefail
 
 SPEC_URL="${SPEC_URL:-https://raw.githubusercontent.com/diggsweden/wallet-client-gateway/refs/heads/main/src/main/resources/static/wallet-client-gateway-openapi-v0.yaml}"
-SPEC_PATH="Packages/WalletGatewayApi/WalletGateway/Sources/WalletGateway/OpenAPI/openapi.yaml"
+SPEC_PATH="Packages/Core/WalletGateway/Sources/WalletGateway/OpenAPI/openapi.yaml"
 
 cd "$(dirname "$0")/.."
 
