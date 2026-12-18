@@ -51,8 +51,8 @@ packages:
   WalletMacros:
     path: Packages/WalletMacros
   WalletGateway:
-    path: Packages/WalletGatewayApi/WalletGateway
-    group: Packages/WalletGatewayApi
+    path: Packages/Core/WalletGateway
+    group: Packages/Core
   WalletGatewayInterface:
     path: Packages/Interfaces/WalletGatewayInterface
     group: Packages/Interfaces
@@ -66,13 +66,17 @@ packages:
     path: Packages/Interfaces/CredentialInterfaces
     group: Packages/Interfaces
   User:
-    path: Packages/User
+    path: Packages/Core/User
+    group: Packages/Core
   WalletNetworking:
-    path: Packages/WalletNetworking
+    path: Packages/Core/WalletNetworking
+    group: Packages/Core
   Jose:
-    path: Packages/Jose
+    path: Packages/Core/Jose
+    group: Packages/Core
   SdJwt:
-    path: Packages/SdJwt
+    path: Packages/Core/SdJwt
+    group: Packages/Core
 
   OpenId4VCInterface:
     path: Packages/Interfaces/OpenId4VCInterface
@@ -84,7 +88,8 @@ packages:
   QRScanner:
     path: Packages/QRScanner
   Trust:
-    path: Packages/Trust
+    path: Packages/Core/Trust
+    group: Packages/Core
 
   UIComponents:
     path: Packages/Design/UIComponents

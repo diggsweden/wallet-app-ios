@@ -7,10 +7,10 @@ import Foundation
 enum Config {
   static let repoRootMarker = "Wallet"
 
-  static let schemaDirectory = "Packages/User/Sources/User/Schema"
-  static let migrationDirectory = "Packages/User/Sources/User/Migration"
-  static let testsDirectory = "Packages/User/Tests/UserTests"
-  static let currentModelsFile = "Packages/User/Sources/User/CurrentSchema.swift"
+  static let schemaDirectory = "Packages/Core/User/Sources/User/Schema"
+  static let migrationDirectory = "Packages/Core/User/Sources/User/Migration"
+  static let testsDirectory = "Packages/Core/User/Tests/UserTests"
+  static let currentModelsFile = "Packages/Core/User/Sources/User/CurrentSchema.swift"
 
   static let migrationPlanFilename = "SwiftDataMigrationPlan.swift"
 

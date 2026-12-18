@@ -22,14 +22,14 @@ Stack: iOS 17.6+, Xcode 27.2+, Swift 6, SwiftUI, SwiftData.
       (`VerifiableCredentialIssuing`, `PresentationFlow`, `ProofSigner`)
     - `CredentialInterfaces`: shared credential and claim models
     - `WalletGatewayInterface`: protocols and errors the gateway exposes
+  - `Core/`: shared logic that features and the app build on
+    - `SdJwt`: SD-JWT VC parsing into claims
+    - `Trust`: registration certificates, trust lists, validation
+    - `Jose`: JWT/JWE, JWK, DPoP
+    - `WalletNetworking`: `NetworkClient` and request authorization
+    - `WalletGateway`: OpenAPI-generated gateway client and session auth
+    - `User`: SwiftData `UserStore`, versioned schemas and migrations
   - `Issuance` / `Presentation`: OpenID4VCI / OpenID4VP sessions
-  - `SdJwt`: SD-JWT VC parsing into claims
-  - `Trust`: registration certificates, trust lists, validation
-  - `Jose`: JWT/JWE, JWK, DPoP
-  - `WalletNetworking`: `NetworkClient` and request authorization
-  - `WalletGatewayApi/WalletGateway`: OpenAPI-generated gateway client and
-    session auth
-  - `User`: SwiftData `UserStore`, versioned schemas and migrations
   - `Design/`: `DesignSystem` (theme, colors, text styles) and `UIComponents`
     (reusable views and modifiers)
   - `QRScanner`, `WalletMacros`: scanner UI and macros

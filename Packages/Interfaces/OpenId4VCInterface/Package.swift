@@ -23,7 +23,7 @@ let package = Package(
   ],
   dependencies: [
     .package(name: "CredentialInterfaces", path: "../CredentialInterfaces"),
-    .package(name: "Jose", path: "../../Jose"),
+    .package(name: "Jose", path: "../../Core/Jose"),
   ],
   targets: [
     .target(
