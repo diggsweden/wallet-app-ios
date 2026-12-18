@@ -11,14 +11,17 @@ struct LocalDependency {
 
 struct PackageTemplate {
   let name: String
+  let layout: PackageLayout
   let dependencies: [LocalDependency]
 
   static let toolsVersion = "6.3"
   static let iOSPlatform = ".v17"
   static let languageMode = ".v6"
 
+  static let currentYear = Calendar.current.component(.year, from: .now)
+
   static let header = """
-    // SPDX-FileCopyrightText: \(Calendar.current.component(.year, from: .now)) Digg - Agency for digital government
+    // SPDX-FileCopyrightText: \(currentYear) Digg - Agency for digital government
     //
     // SPDX-License-Identifier: EUPL-1.2
     """
@@ -27,9 +30,24 @@ struct PackageTemplate {
     [
       ("Package.swift", packageManifest),
       (".gitignore", gitignore),
-      ("Sources/\(name)/\(name).swift", source),
-      ("Tests/\(name)Tests/\(name)Tests.swift", tests),
+    ] + sources + [
+      ("Tests/\(name)Tests/\(name)Tests.swift", tests)
     ]
+  }
+
+  private var sources: [(path: String, contents: String)] {
+    switch layout {
+      case .plain:
+        [
+          ("Sources/\(name)/\(name).swift", source)
+        ]
+
+      case .uiDomain:
+        [
+          ("Sources/\(name)/UI/\(name)View.swift", view),
+          ("Sources/\(name)/Domain/\(name)ViewModel.swift", viewModel),
+        ]
+    }
   }
 
   private var packageManifest: String {
@@ -67,8 +85,8 @@ struct PackageTemplate {
   }
 
   private var packageDependencies: String {
-    let entries = dependencies.map {
-      ".package(name: \"\($0.name)\", path: \"\($0.relativePath)\")"
+    let entries = dependencies.map { dependency in
+      ".package(name: \"\(dependency.name)\", path: \"\(dependency.relativePath)\")"
     }
     return dependencyList(entries, indent: "  ").map { "\($0),\n" } ?? ""
   }
@@ -107,6 +125,36 @@ struct PackageTemplate {
     \(Self.header)
 
     import Foundation
+
+    """
+  }
+
+  private var view: String {
+    """
+    \(Self.header)
+
+    import SwiftUI
+
+    public struct \(name)View: View {
+      public init() {}
+
+      public var body: some View {
+        EmptyView()
+      }
+    }
+
+    """
+  }
+
+  private var viewModel: String {
+    """
+    \(Self.header)
+
+    import Observation
+
+    @MainActor
+    @Observable
+    final class \(name)ViewModel {}
 
     """
   }

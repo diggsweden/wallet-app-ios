@@ -24,7 +24,7 @@ enum NewPackageError: Error, CustomStringConvertible {
         "A package named '\(name)' is already listed in project.yml."
 
       case let .unknownDependency(name):
-        "No local package named '\(name)' under Packages/."
+        "No local package named '\(name)' under Packages/ or its group folders."
 
       case let .sectionNotFound(section):
         "Could not find the \(section) list in project.yml."

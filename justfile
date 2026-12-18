@@ -118,6 +118,11 @@ test-packages:
 test-snapshots:
     xcodebuild -workspace {{ xcode_workspace }} -scheme WalletSnapshotTests -destination 'platform=iOS Simulator,name=iPhone 15' test
 
+# Run the new-package tool's tests (macOS, no simulator)
+[group('build')]
+test-new-package:
+    swift test --package-path scripts/swift/NewPackage
+
 # Run UI tests
 [group('build')]
 test-ui:

@@ -70,9 +70,16 @@ Stack: iOS 17.6+, Xcode 27.2+, Swift 6, SwiftUI, SwiftData.
 - Never commit `Configurations/Config-Debug.xcconfig`,
   `Configurations/Config-Localhost.xcconfig` or API keys.
 - No code comments unless absolutely necessary.
-- Create packages with `scripts/new-package.sh`. It registers the package in
-  `project.yml` and `PackageTests`; add it to the `WalletDemo` dependencies
-  yourself if the app uses it, then run `just generate`.
+- Create packages with `just new-package <Name> --group <group>` (`features`,
+  `core`, `design` or `interfaces`; see `just new-package --help`). It registers
+  the package in `project.yml` (`packages`, `WalletDemo` dependencies,
+  `PackageTests`) and runs `just generate`.
+- Feature packages use the `ui-domain` layout: views under `UI/`, view models,
+  models and business logic under `Domain/`. Files under `Domain/` must not
+  import SwiftUI (lint rule).
+- Interface packages may only declare structs, enums, protocols and
+  typealiases, and only import Foundation and other interface packages (lint
+  rules; `…TestSupport` targets are exempt).
 - A SwiftData schema change needs a new schema version: scaffold it with
   `just migrate`.
 
