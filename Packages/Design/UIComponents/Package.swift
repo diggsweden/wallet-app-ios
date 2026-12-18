@@ -18,7 +18,7 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(name: "CredentialInterfaces", path: "../Interfaces/CredentialInterfaces"),
+    .package(name: "CredentialInterfaces", path: "../../Interfaces/CredentialInterfaces"),
     .package(name: "DesignSystem", path: "../DesignSystem"),
   ],
   targets: [
