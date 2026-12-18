@@ -18,7 +18,7 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(name: "DesignSystem", path: "../DesignSystem")
+    .package(name: "DesignSystem", path: "../Design/DesignSystem")
   ],
   targets: [
     .target(

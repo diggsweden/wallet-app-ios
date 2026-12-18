@@ -30,7 +30,9 @@ Stack: iOS 17.6+, Xcode 27.2+, Swift 6, SwiftUI, SwiftData.
   - `WalletGatewayApi/WalletGateway`: OpenAPI-generated gateway client and
     session auth
   - `User`: SwiftData `UserStore`, versioned schemas and migrations
-  - `DesignSystem`, `UIComponents`, `QRScanner`, `WalletMacros`: UI and tools
+  - `Design/`: `DesignSystem` (theme, colors, text styles) and `UIComponents`
+    (reusable views and modifiers)
+  - `QRScanner`, `WalletMacros`: scanner UI and macros
 - `WalletTests/`, `WalletSnapshotTests/`, `WalletUITests/`: app test targets.
 - `Configurations/`: xcconfig files. `scripts/`: lint, hooks, scaffolding.
 
