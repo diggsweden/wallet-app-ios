@@ -6,7 +6,6 @@ import Foundation
 import Jose
 import OpenID4VCI
 import Trust
-import X509
 
 struct TrustStoreCertificateChainTrust: CertificateChainTrust {
   let trustStore: any TrustStoreInterface
