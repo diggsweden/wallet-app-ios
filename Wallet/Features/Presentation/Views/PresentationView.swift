@@ -4,6 +4,7 @@
 
 import CredentialInterfaces
 import DesignSystem
+import ErrorReporting
 import OpenId4VCInterface
 import SwiftAccessMechanism
 import SwiftUI
@@ -113,7 +114,6 @@ private extension PresentationView {
         case let .error(caught):
           ErrorView(
             model: .init(
-              caughtError: caught,
               primaryButton: .init(
                 label: "Försök igen",
                 accessibilityHint: "Använd knappen för att försöka igen",
@@ -123,6 +123,7 @@ private extension PresentationView {
                   }
                 },
               ),
+              errorInfo: caught.errorInfo,
             )
           )
           .padding(.horizontal, theme.horizontalPadding)

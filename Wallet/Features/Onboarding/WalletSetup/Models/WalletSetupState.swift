@@ -2,6 +2,8 @@
 //
 // SPDX-License-Identifier: EUPL-1.2
 
+import ErrorReporting
+
 enum WalletSetupState {
   case idle
   case working(WalletSetupStep)

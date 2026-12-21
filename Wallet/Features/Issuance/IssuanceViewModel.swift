@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: EUPL-1.2
 
 import CredentialInterfaces
+import ErrorReporting
 import Foundation
 import Issuance
 import OpenId4VCInterface

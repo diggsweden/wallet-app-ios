@@ -5,6 +5,7 @@
 import AuthenticationServices
 import CredentialInterfaces
 import DesignSystem
+import ErrorReporting
 import OpenId4VCInterface
 import SwiftUI
 import UIComponents
@@ -25,7 +26,6 @@ struct IssuanceView: View {
         case .failed(_, let error):
           ErrorView(
             model: .init(
-              caughtError: error,
               primaryButton: .init(
                 label: "Försök igen",
                 accessibilityHint: "Välj för att försöka igen.",
@@ -33,6 +33,7 @@ struct IssuanceView: View {
                   await viewModel.retry()
                 },
               ),
+              errorInfo: error.errorInfo,
             )
           )
       }

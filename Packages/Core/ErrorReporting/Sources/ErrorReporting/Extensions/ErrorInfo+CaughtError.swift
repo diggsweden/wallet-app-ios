@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: EUPL-1.2
 
 import AppInfo
+import ErrorReportingInterface
 import Foundation
-import UIComponents
 
 extension ErrorInfo {
-  init(from caught: CaughtError, system: SystemInfo) {
+  public init(from caught: CaughtError, system: SystemInfo) {
     self.init(
       code: caught.code,
       message: caught.message,
@@ -27,4 +27,10 @@ extension ErrorInfo {
     formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
     return formatter
   }()
+}
+
+extension CaughtError {
+  public var errorInfo: ErrorInfo {
+    ErrorInfo(from: self, system: SystemInfoProvider.shared.snapshot())
+  }
 }
