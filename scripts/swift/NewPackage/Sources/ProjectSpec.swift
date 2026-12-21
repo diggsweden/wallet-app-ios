@@ -8,12 +8,12 @@ struct ProjectSpec {
   private(set) var contents: String
 
   func isRegistered(_ name: String) -> Bool {
-    contents.contains("path: Packages/\(name)\n")
+    contents.contains("\n  \(name):\n    path: Packages/")
   }
 
-  mutating func registerPackage(named name: String) throws {
+  mutating func registerPackage(named name: String, inGroup group: String) throws {
     try append(
-      "  \(name):\n    path: Packages/\(name)\n",
+      "  \(name):\n    path: Packages/\(group)/\(name)\n    group: Packages/\(group)\n",
       after: #/\npackages:\n(?:\n*  .*\n)+/#,
       section: "packages",
     )
