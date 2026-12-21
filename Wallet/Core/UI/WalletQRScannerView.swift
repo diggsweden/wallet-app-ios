@@ -4,6 +4,7 @@
 
 import QRScanner
 import SwiftUI
+import UIComponents
 
 struct WalletQRScannerView: View {
   let onSuccess: (URL) -> Void
@@ -14,7 +15,7 @@ struct WalletQRScannerView: View {
     QRScannerView(onSuccess: onSuccess) {
       ErrorView(
         model: .init(
-          imageReference: "cameraPermissionError",
+          image: .cameraPermissionError,
           title: "Kameran är inte tillgänglig",
           subtitle: """
             Kameran behövs för att skanna. Kontrollera att kameraåtkomst är \

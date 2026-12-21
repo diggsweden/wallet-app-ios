@@ -2,12 +2,13 @@
 //
 // SPDX-License-Identifier: EUPL-1.2
 
-import Foundation
+import SwiftUI
+import UIComponents
 
 extension ErrorView.ViewModel {
   init(
     caughtError: CaughtError,
-    imageReference: String = "phoneError",
+    image: ImageResource? = nil,
     title: LocalizedStringResource = "Hoppsan! Nånting gick fel",
     subtitle: LocalizedStringResource =
       "Vi kunde inte visa innehållet just nu, försök gärna igen senare.",
@@ -17,7 +18,7 @@ extension ErrorView.ViewModel {
     onDismiss: (@Sendable () -> Void)? = nil,
   ) {
     self.init(
-      imageReference: imageReference,
+      image: image,
       title: title,
       subtitle: subtitle,
       primaryButton: primaryButton,
