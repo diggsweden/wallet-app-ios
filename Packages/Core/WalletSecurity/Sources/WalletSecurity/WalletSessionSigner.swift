@@ -6,8 +6,10 @@ import Foundation
 import Jose
 import WalletGatewayInterface
 
-struct WalletSessionSigner: SessionSigningProvider {
-  func keyId() throws -> String {
+public struct WalletSessionSigner: SessionSigningProvider {
+  public init() {}
+
+  public func keyId() throws -> String {
     let key = try SigningKeyStore.getOrCreateKey(withTag: .deviceKey)
     guard let keyId = try? WalletJoseJWK(key.publicKey).thumbprint() else {
       throw SessionError.noKeyId
@@ -15,7 +17,7 @@ struct WalletSessionSigner: SessionSigningProvider {
     return keyId
   }
 
-  func signSessionJwt(keyId: String, nonce: String) async throws -> String {
+  public func signSessionJwt(keyId: String, nonce: String) async throws -> String {
     struct SessionPayload: Codable {
       let nonce: String
     }

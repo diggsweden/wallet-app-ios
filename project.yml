@@ -106,6 +106,9 @@ packages:
   ErrorReportingInterface:
     path: Packages/Interfaces/ErrorReportingInterface
     group: Packages/Interfaces
+  WalletSecurity:
+    path: Packages/Core/WalletSecurity
+    group: Packages/Core
 
 targets:
   WalletDemo:
@@ -177,6 +180,8 @@ targets:
         product: ErrorReporting
       - package: ErrorReportingInterface
         product: ErrorReportingInterface
+      - package: WalletSecurity
+        product: WalletSecurity
     preBuildScripts:
       - name: SwiftLint
         path: scripts/swiftlint.sh

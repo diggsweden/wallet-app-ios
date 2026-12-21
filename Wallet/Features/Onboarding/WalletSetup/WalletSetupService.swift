@@ -5,6 +5,7 @@
 import Foundation
 import SwiftAccessMechanism
 import WalletGatewayInterface
+import WalletSecurity
 
 protocol WalletSetupService: Sendable {
   func createAccount() async throws

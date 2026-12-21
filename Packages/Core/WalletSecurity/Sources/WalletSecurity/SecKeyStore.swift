@@ -6,13 +6,13 @@ import CryptoKit
 import Foundation
 import Security
 
-enum SecKeyStore {
-  enum KeyTag: String, CaseIterable {
+public enum SecKeyStore {
+  public enum KeyTag: String, CaseIterable {
     case deviceKey = "device_key_tag"
     case walletKey = "wallet_key_tag"
   }
 
-  static func getOrCreateKey(withTag tag: KeyTag) throws -> SecKey {
+  public static func getOrCreateKey(withTag tag: KeyTag) throws -> SecKey {
     if let existingKey = try? fetchKey(withTag: tag.rawValue) {
       existingKey
     } else {
@@ -20,7 +20,7 @@ enum SecKeyStore {
     }
   }
 
-  static func deleteAll() throws {
+  public static func deleteAll() throws {
     for tag in KeyTag.allCases {
       try deleteKey(withTag: tag.rawValue)
     }
