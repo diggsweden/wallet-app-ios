@@ -24,12 +24,12 @@ let package = Package(
     ),
     .package(url: "https://github.com/airsidemobile/JOSESwift.git", exact: "3.0.0"),
     .package(name: "CredentialInterfaces", path: "../Interfaces/CredentialInterfaces"),
-    .package(name: "Jose", path: "../Jose"),
+    .package(name: "Jose", path: "../Core/Jose"),
     .package(name: "OpenId4VCInterface", path: "../Interfaces/OpenId4VCInterface"),
-    .package(name: "SdJwt", path: "../SdJwt"),
-    .package(name: "Trust", path: "../Trust"),
+    .package(name: "SdJwt", path: "../Core/SdJwt"),
+    .package(name: "Trust", path: "../Core/Trust"),
     .package(name: "WalletMacros", path: "../WalletMacros"),
-    .package(name: "WalletNetworking", path: "../WalletNetworking"),
+    .package(name: "WalletNetworking", path: "../Core/WalletNetworking"),
   ],
   targets: [
     .target(

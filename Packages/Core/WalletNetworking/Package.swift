@@ -22,7 +22,7 @@ let package = Package(
     ),
   ],
   dependencies: [
-    .package(name: "WalletMacros", path: "../WalletMacros")
+    .package(name: "WalletMacros", path: "../../WalletMacros")
   ],
   targets: [
     .target(

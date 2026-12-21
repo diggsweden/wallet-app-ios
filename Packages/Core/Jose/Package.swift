@@ -23,7 +23,7 @@ let package = Package(
   ],
   dependencies: [
     .package(url: "https://github.com/beatt83/jose-swift.git", exact: "6.0.5"),
-    .package(name: "WalletMacros", path: "../WalletMacros"),
+    .package(name: "WalletMacros", path: "../../WalletMacros"),
     .package(name: "WalletNetworking", path: "../WalletNetworking"),
   ],
   targets: [
