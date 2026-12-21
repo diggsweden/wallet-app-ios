@@ -12,6 +12,7 @@ import Trust
 import User
 import WalletGatewayInterface
 import WalletMacros
+import WalletSecurity
 
 @MainActor
 @Observable

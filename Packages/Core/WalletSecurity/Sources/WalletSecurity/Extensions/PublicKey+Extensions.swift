@@ -8,7 +8,7 @@ import Jose
 import WalletGatewayInterface
 
 extension P256.Signing.PublicKey {
-  func toPublicKeyComponents() throws -> PublicKeyComponents {
+  public func toPublicKeyComponents() throws -> PublicKeyComponents {
     var jwk = WalletJoseJWK(self)
     jwk.keyID = try jwk.thumbprint()
     return try jwk.toPublicKeyComponents()

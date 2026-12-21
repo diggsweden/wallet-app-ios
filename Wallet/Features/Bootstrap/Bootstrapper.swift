@@ -5,6 +5,7 @@
 import ErrorReporting
 import Trust
 import User
+import WalletSecurity
 
 @MainActor
 struct Bootstrapper {

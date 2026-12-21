@@ -74,7 +74,7 @@ final class PidSetupViewModel {
         .fetch(
           url,
           method: .post,
-          body: body.utf8Data,
+          body: Data(body.utf8),
         )
     else {
       return nil

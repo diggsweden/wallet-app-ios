@@ -8,7 +8,7 @@ import User
 
 extension HsmServerParameters {
   /// Builds the persistent DTO from the library's `ServerParameters`.
-  init(_ parameters: ServerParameters) {
+  public init(_ parameters: ServerParameters) {
     self.init(
       serverJwsPublicKey: Jwk(
         kty: parameters.serverJwsPublicKey.kty,
