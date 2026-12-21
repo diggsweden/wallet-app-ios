@@ -2,6 +2,8 @@
 //
 // SPDX-License-Identifier: EUPL-1.2
 
+import ErrorReportingInterface
+
 public struct ProblemParameter: Sendable {
   public let property: String?
   public let reason: String?
@@ -14,7 +16,7 @@ public struct ProblemParameter: Sendable {
   }
 }
 
-public struct ProblemDetails: Sendable {
+public struct ProblemDetails: Sendable, ErrorDetailsProviding {
   public let status: Int
   public let type: String?
   public let title: String?
@@ -39,5 +41,9 @@ public struct ProblemDetails: Sendable {
     self.instance = instance
     self.transactionId = transactionId
     self.invalidParameters = invalidParameters
+  }
+
+  public var errorDetails: ErrorDetails {
+    ErrorDetails(code: String(status), endpoint: instance, traceId: transactionId)
   }
 }

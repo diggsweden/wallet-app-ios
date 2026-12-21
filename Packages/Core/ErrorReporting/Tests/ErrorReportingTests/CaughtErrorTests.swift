@@ -5,11 +5,7 @@
 import AppInfo
 import ErrorReportingInterface
 import Foundation
-import OpenId4VCInterface
 import Testing
-import WalletGatewayInterface
-import WalletMacros
-import WalletNetworking
 
 @testable import ErrorReporting
 
@@ -17,72 +13,51 @@ import WalletNetworking
 struct CaughtErrorTests {
   private let date = Date(timeIntervalSince1970: 1_700_000_000)
 
-  @Test("backend problem keeps status, message, endpoint and its transaction id as the trace")
-  func gatewayProblem() {
-    let details = ProblemDetails(
-      status: 500,
-      title: "Internal Server Error",
-      instance: "/v0/accounts",
-      transactionId: "txn-123",
+  private struct DetailedError: LocalizedError, ErrorDetailsProviding {
+    var errorDetails = ErrorDetails()
+    var errorDescription: String? { "Sessionen är ogiltig eller har gått ut." }
+  }
+
+  @Test("error that provides details keeps its code, message, endpoint and trace")
+  func providedDetails() {
+    let error = DetailedError(
+      errorDetails: ErrorDetails(
+        code: "500",
+        message: "invalid_grant: expired",
+        endpoint: "/v0/accounts",
+        traceId: "txn-123",
+      )
     )
-    let caught = CaughtError(GatewayError.problem(details), at: date)
+    let caught = CaughtError(error, at: date)
 
     #expect(caught.code == "500")
-    #expect(caught.message == "Internal Server Error")
+    #expect(caught.message == "invalid_grant: expired")
     #expect(caught.endpoint == "/v0/accounts")
     #expect(caught.traceId == "txn-123")
     #expect(caught.occurredAt == date)
   }
 
-  @Test("app-thrown error uses the catch-site file and line as the trace")
+  @Test("details without a message fall back to the error's own message")
+  func detailsWithoutMessage() {
+    let error = DetailedError(errorDetails: ErrorDetails(code: "500"))
+    let caught = CaughtError(error, at: date)
+
+    #expect(caught.code == "500")
+    #expect(caught.message == "Sessionen är ogiltig eller har gått ut.")
+  }
+
+  @Test("details without a trace use the catch-site file and line as the trace")
   func appThrownTrace() {
     let caught = CaughtError(
-      GatewayError.invalidResponse,
+      DetailedError(),
       at: date,
       file: "WalletDemo/WalletSetupViewModel.swift",
       line: 56,
     )
 
     #expect(caught.code == nil)
+    #expect(caught.endpoint == nil)
     #expect(caught.traceId == "app-trace - WalletDemo/WalletSetupViewModel.swift:56")
-  }
-
-  @Test("gateway unauthorized has no code and falls back to the catch-site trace")
-  func gatewayUnauthorized() {
-    let caught = CaughtError(
-      GatewayError.unauthorized,
-      at: date,
-      file: "WalletDemo/Flow.swift",
-      line: 10,
-    )
-
-    #expect(caught.code == nil)
-    #expect(caught.message == "Sessionen är ogiltig eller har gått ut.")
-    #expect(caught.traceId == "app-trace - WalletDemo/Flow.swift:10")
-  }
-
-  @Test("http error keeps the status and url and surfaces the server's OAuth message")
-  func httpError() throws {
-    let url = #URL("https://issuer.example.com/token")
-    let body = Data(#"{"error":"invalid_grant","error_description":"expired"}"#.utf8)
-    let response = try #require(
-      HTTPURLResponse(url: url, statusCode: 400, httpVersion: "HTTP/1.1", headerFields: nil)
-    )
-    let caught = CaughtError(
-      HTTPError.http(response: response, body: body),
-      at: date,
-    )
-
-    #expect(caught.code == "400")
-    #expect(caught.endpoint == "issuer.example.com/token")
-    #expect(caught.message == "invalid_grant: expired")
-  }
-
-  @Test("presentation resolution failure surfaces the detail message")
-  func presentationResolution() {
-    let caught = CaughtError(PresentationError.resolutionFailed("boom"), at: date)
-
-    #expect(caught.message == "boom")
   }
 
   @Test("unknown error falls back to its message")
@@ -90,10 +65,11 @@ struct CaughtErrorTests {
     struct Boom: LocalizedError {
       var errorDescription: String? { "kaboom" }
     }
-    let caught = CaughtError(Boom(), at: date)
+    let caught = CaughtError(Boom(), at: date, file: "WalletDemo/Flow.swift", line: 10)
 
     #expect(caught.code == nil)
     #expect(caught.message == "kaboom")
+    #expect(caught.traceId == "app-trace - WalletDemo/Flow.swift:10")
   }
 
   @Test("ErrorInfo combines the caught primitives with the system snapshot")
@@ -104,7 +80,7 @@ struct CaughtErrorTests {
       deviceModel: "iPhone15,2",
       network: "Wi-Fi",
     )
-    let caught = CaughtError(GatewayError.unauthorized, at: date)
+    let caught = CaughtError(DetailedError(), at: date)
     let info = ErrorInfo(from: caught, system: system)
 
     #expect(info.message == "Sessionen är ogiltig eller har gått ut.")
@@ -113,9 +89,10 @@ struct CaughtErrorTests {
     #expect(info.network == "Wi-Fi")
     #expect(info.timestamp == ErrorInfo.timeFormatter.string(from: date))
   }
+
   @Test("errorInfo carries the caught primitives together with the current system info")
   func errorInfoFromCaughtError() {
-    let caught = CaughtError(GatewayError.unauthorized, at: date)
+    let caught = CaughtError(DetailedError(), at: date)
     let info = caught.errorInfo
 
     #expect(info.message == caught.message)

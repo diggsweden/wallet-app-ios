@@ -18,9 +18,15 @@ let package = Package(
       targets: ["WalletGatewayInterface"],
     )
   ],
+  dependencies: [
+    .package(name: "ErrorReportingInterface", path: "../ErrorReportingInterface")
+  ],
   targets: [
     .target(
-      name: "WalletGatewayInterface"
+      name: "WalletGatewayInterface",
+      dependencies: [
+        .product(name: "ErrorReportingInterface", package: "ErrorReportingInterface")
+      ],
     )
   ],
   swiftLanguageModes: [.v6],
