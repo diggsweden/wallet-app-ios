@@ -54,15 +54,16 @@ packages:
     path: Packages/WalletGatewayApi/WalletGateway
     group: Packages/WalletGatewayApi
   WalletGatewayInterface:
-    path: Packages/WalletGatewayApi/WalletGatewayInterface
-    group: Packages/WalletGatewayApi
+    path: Packages/Interfaces/WalletGatewayInterface
+    group: Packages/Interfaces
   SwiftAccessMechanism:
     url: https://github.com/diggsweden/SwiftAccessMechanism.git
     branch: chore/spm-vendored-xcframework
   DesignSystem:
     path: Packages/DesignSystem
   CredentialInterfaces:
-    path: Packages/CredentialInterfaces
+    path: Packages/Interfaces/CredentialInterfaces
+    group: Packages/Interfaces
   User:
     path: Packages/User
   WalletNetworking:
@@ -73,7 +74,8 @@ packages:
     path: Packages/SdJwt
 
   OpenId4VCInterface:
-    path: Packages/OpenId4VCInterface
+    path: Packages/Interfaces/OpenId4VCInterface
+    group: Packages/Interfaces
   Presentation:
     path: Packages/Presentation
   Issuance:
