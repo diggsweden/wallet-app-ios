@@ -100,6 +100,12 @@ packages:
   AppInfo:
     path: Packages/Core/AppInfo
     group: Packages/Core
+  ErrorReporting:
+    path: Packages/Core/ErrorReporting
+    group: Packages/Core
+  ErrorReportingInterface:
+    path: Packages/Interfaces/ErrorReportingInterface
+    group: Packages/Interfaces
 
 targets:
   WalletDemo:
@@ -167,6 +173,10 @@ targets:
         product: Trust
       - package: AppInfo
         product: AppInfo
+      - package: ErrorReporting
+        product: ErrorReporting
+      - package: ErrorReportingInterface
+        product: ErrorReportingInterface
     preBuildScripts:
       - name: SwiftLint
         path: scripts/swiftlint.sh
@@ -301,3 +311,4 @@ schemes:
         - package: Trust/TrustTests
         - package: UIComponents/UIComponentsTests
         - package: AppInfo/AppInfoTests
+        - package: ErrorReporting/ErrorReportingTests

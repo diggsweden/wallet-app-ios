@@ -6,10 +6,6 @@ import AuthenticationServices
 import Foundation
 
 extension Error {
-  var message: String {
-    (self as? LocalizedError)?.errorDescription ?? self.localizedDescription
-  }
-
   var isWebAuthCancellation: Bool {
     (self as? ASWebAuthenticationSessionError)?.code == .canceledLogin
   }

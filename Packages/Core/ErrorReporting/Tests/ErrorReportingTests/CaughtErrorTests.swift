@@ -3,15 +3,15 @@
 // SPDX-License-Identifier: EUPL-1.2
 
 import AppInfo
+import ErrorReportingInterface
 import Foundation
 import OpenId4VCInterface
 import Testing
-import UIComponents
 import WalletGatewayInterface
 import WalletMacros
 import WalletNetworking
 
-@testable import WalletDemo
+@testable import ErrorReporting
 
 @Suite("CaughtError extraction")
 struct CaughtErrorTests {
@@ -112,5 +112,16 @@ struct CaughtErrorTests {
     #expect(info.deviceModel == "iPhone15,2")
     #expect(info.network == "Wi-Fi")
     #expect(info.timestamp == ErrorInfo.timeFormatter.string(from: date))
+  }
+  @Test("errorInfo carries the caught primitives together with the current system info")
+  func errorInfoFromCaughtError() {
+    let caught = CaughtError(GatewayError.unauthorized, at: date)
+    let info = caught.errorInfo
+
+    #expect(info.message == caught.message)
+    #expect(info.traceId == caught.traceId)
+    #expect(info.timestamp == ErrorInfo.timeFormatter.string(from: date))
+    #expect(info.iosVersion?.isEmpty == false)
+    #expect(info.deviceModel?.isEmpty == false)
   }
 }

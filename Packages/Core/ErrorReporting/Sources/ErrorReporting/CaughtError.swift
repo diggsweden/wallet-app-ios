@@ -6,14 +6,19 @@ import Foundation
 import WalletGatewayInterface
 import WalletNetworking
 
-struct CaughtError: Equatable {
-  let code: String?
-  let message: String?
-  let endpoint: String?
-  let traceId: String?
-  let occurredAt: Date
+public struct CaughtError: Equatable, Sendable {
+  public let code: String?
+  public let message: String?
+  public let endpoint: String?
+  public let traceId: String?
+  public let occurredAt: Date
 
-  init(_ error: Error, at occurredAt: Date = Date(), file: String = #fileID, line: Int = #line) {
+  public init(
+    _ error: Error,
+    at occurredAt: Date = Date(),
+    file: String = #fileID,
+    line: Int = #line,
+  ) {
     var code: String?
     var message = error.message
     var endpoint: String?
