@@ -2,20 +2,24 @@
 //
 // SPDX-License-Identifier: EUPL-1.2
 
-import QRScanner
 import SwiftUI
 import UIComponents
 
-struct WalletQRScannerView: View {
+public struct WalletQRScannerView: View {
   let onSuccess: (URL) -> Void
   let onDismiss: () -> Void
 
-  var body: some View {
+  public init(onSuccess: @escaping (URL) -> Void, onDismiss: @escaping () -> Void) {
+    self.onSuccess = onSuccess
+    self.onDismiss = onDismiss
+  }
+
+  public var body: some View {
     // swiftlint:disable:next closure_body_length
     QRScannerView(onSuccess: onSuccess) {
       ErrorView(
         model: .init(
-          image: .cameraPermissionError,
+          image: ImageResource(name: "cameraPermissionError", bundle: .module),
           title: "Kameran är inte tillgänglig",
           subtitle: """
             Kameran behövs för att skanna. Kontrollera att kameraåtkomst är \
