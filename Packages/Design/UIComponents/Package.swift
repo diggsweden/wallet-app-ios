@@ -28,6 +28,9 @@ let package = Package(
         .product(name: "CredentialInterfaces", package: "CredentialInterfaces"),
         .product(name: "DesignSystem", package: "DesignSystem"),
       ],
+      resources: [
+        .process("Resources")
+      ],
     ),
     .testTarget(
       name: "UIComponentsTests",

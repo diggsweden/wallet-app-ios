@@ -4,18 +4,21 @@
 
 import DesignSystem
 import SwiftUI
-import UIComponents
 
-struct ErrorView: View {
+public struct ErrorView: View {
   @Environment(\.theme) private var theme
   let model: ViewModel
   @State private var onErrorExpand: Bool = false
 
-  var body: some View {
+  public init(model: ViewModel) {
+    self.model = model
+  }
+
+  public var body: some View {
     VStack(spacing: .zero) {
       Spacer()
 
-      Image(model.imageReference)
+      Image(model.image)
         .accessibilityHidden(true)
         .padding(.bottom, Constants.imageBottomPadding)
 
@@ -141,7 +144,6 @@ private extension ErrorView {
 
   ErrorView(
     model: .init(
-      imageReference: "phoneError",
       title: "Hoppsan! Nånting gick fel",
       subtitle: "Vi kunde inte visa innehållet just nu, försök gärna igen senare.",
       primaryButton: .init(

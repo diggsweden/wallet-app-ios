@@ -2,11 +2,11 @@
 //
 // SPDX-License-Identifier: EUPL-1.2
 
-import Foundation
+import SwiftUI
 
 extension ErrorView {
-  struct ViewModel: Sendable {
-    let imageReference: String
+  public struct ViewModel: Sendable {
+    let image: ImageResource
     let title: LocalizedStringResource
     let subtitle: LocalizedStringResource
     let primaryButton: ButtonModel
@@ -15,8 +15,8 @@ extension ErrorView {
     let onDismiss: (@Sendable () -> Void)?
     let errorInfo: ErrorInfo?
 
-    init(
-      imageReference: String = "phoneError",
+    public init(
+      image: ImageResource? = nil,
       title: LocalizedStringResource = "Hoppsan! Nånting gick fel",
       subtitle: LocalizedStringResource =
         "Vi kunde inte visa innehållet just nu, försök gärna igen senare.",
@@ -26,7 +26,7 @@ extension ErrorView {
       onDismiss: (@Sendable () -> Void)? = nil,
       errorInfo: ErrorInfo? = nil,
     ) {
-      self.imageReference = imageReference
+      self.image = image ?? ImageResource(name: "phoneError", bundle: .module)
       self.title = title
       self.subtitle = subtitle
       self.primaryButton = primaryButton
@@ -37,15 +37,25 @@ extension ErrorView {
     }
   }
 
-  struct ButtonModel: Sendable {
+  public struct ButtonModel: Sendable {
     let label: LocalizedStringResource
     let accessibilityHint: LocalizedStringResource
     let action: @Sendable () -> Void
+
+    public init(
+      label: LocalizedStringResource,
+      accessibilityHint: LocalizedStringResource,
+      action: @escaping @Sendable () -> Void,
+    ) {
+      self.label = label
+      self.accessibilityHint = accessibilityHint
+      self.action = action
+    }
   }
 }
 
 extension ErrorView.ButtonModel {
-  init(
+  public init(
     label: LocalizedStringResource,
     accessibilityHint: LocalizedStringResource,
     asyncAction: (@Sendable () async -> Void)?,
@@ -61,7 +71,7 @@ extension ErrorView.ButtonModel {
     )
   }
 
-  init(
+  public init(
     label: LocalizedStringResource,
     accessibilityHint: LocalizedStringResource,
     asyncThrowingAction: (@Sendable () async throws -> Void)?,
@@ -82,7 +92,7 @@ extension ErrorView.ButtonModel {
     )
   }
 
-  init(
+  public init(
     label: LocalizedStringResource,
     accessibilityHint: LocalizedStringResource,
     throwingAction: (@Sendable () throws -> Void)?,
@@ -105,7 +115,6 @@ extension ErrorView.ButtonModel {
 extension ErrorView.ViewModel {
   static var defaultPreview: Self {
     Self(
-      imageReference: "phoneError",
       title: "Hoppsan! Nånting gick fel",
       subtitle: "Vi kunde inte visa innehållet just nu, försök gärna igen senare.",
       primaryButton: .init(
