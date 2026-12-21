@@ -60,7 +60,8 @@ packages:
     url: https://github.com/diggsweden/SwiftAccessMechanism.git
     branch: chore/spm-vendored-xcframework
   DesignSystem:
-    path: Packages/DesignSystem
+    path: Packages/Design/DesignSystem
+    group: Packages/Design
   CredentialInterfaces:
     path: Packages/Interfaces/CredentialInterfaces
     group: Packages/Interfaces
@@ -86,7 +87,8 @@ packages:
     path: Packages/Trust
 
   UIComponents:
-    path: Packages/UIComponents
+    path: Packages/Design/UIComponents
+    group: Packages/Design
 
 targets:
   WalletDemo:
