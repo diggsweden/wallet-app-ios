@@ -97,6 +97,9 @@ packages:
   UIComponents:
     path: Packages/Design/UIComponents
     group: Packages/Design
+  AppInfo:
+    path: Packages/Core/AppInfo
+    group: Packages/Core
 
 targets:
   WalletDemo:
@@ -120,9 +123,11 @@ targets:
         Debug:
           CODE_SIGN_STYLE: Automatic
           ASSETCATALOG_COMPILER_APPICON_NAME: AppIconDemo
+          APP_VARIANT: demo
         Debug Localhost:
           CODE_SIGN_STYLE: Automatic
           ASSETCATALOG_COMPILER_APPICON_NAME: AppIconLocal
+          APP_VARIANT: local
     dependencies:
       - package: WalletMacros
         product: WalletMacros
@@ -160,6 +165,8 @@ targets:
         product: UIComponents
       - package: Trust
         product: Trust
+      - package: AppInfo
+        product: AppInfo
     preBuildScripts:
       - name: SwiftLint
         path: scripts/swiftlint.sh
@@ -293,3 +300,4 @@ schemes:
         - package: QRScanner/QRScannerTests
         - package: Trust/TrustTests
         - package: UIComponents/UIComponentsTests
+        - package: AppInfo/AppInfoTests

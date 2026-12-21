@@ -5,15 +5,22 @@
 import Foundation
 import Network
 
-struct SystemInfo: Sendable {
-  let appVersion: String
-  let iosVersion: String
-  let deviceModel: String
-  let network: String
+public struct SystemInfo: Sendable {
+  public let appVersion: String
+  public let iosVersion: String
+  public let deviceModel: String
+  public let network: String
+
+  public init(appVersion: String, iosVersion: String, deviceModel: String, network: String) {
+    self.appVersion = appVersion
+    self.iosVersion = iosVersion
+    self.deviceModel = deviceModel
+    self.network = network
+  }
 }
 
-final class SystemInfoProvider: @unchecked Sendable {
-  static let shared = SystemInfoProvider()
+public final class SystemInfoProvider: @unchecked Sendable {
+  public static let shared = SystemInfoProvider()
 
   private let monitor = NWPathMonitor()
   private let queue = DispatchQueue(label: "se.digg.wallet.systemInfo.network")
@@ -27,7 +34,7 @@ final class SystemInfoProvider: @unchecked Sendable {
     monitor.start(queue: queue)
   }
 
-  func snapshot() -> SystemInfo {
+  public func snapshot() -> SystemInfo {
     SystemInfo(
       appVersion: Bundle.main.displayVersion,
       iosVersion: Self.osVersion,
