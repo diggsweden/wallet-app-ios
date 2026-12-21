@@ -60,8 +60,7 @@ struct PackageTemplateTests {
     let template = PackageTemplate(name: "Onboarding", layout: .uiDomain, dependencies: [])
 
     for file in template.files where file.path.hasSuffix(".swift") {
-      #expect(file.contents.hasPrefix("// SPDX-FileCopyrightText: "), "\(file.path)")
-      #expect(file.contents.contains("// SPDX-License-Identifier: EUPL-1.2"), "\(file.path)")
+      #expect(file.contents.hasPrefix(PackageTemplate.header), "\(file.path)")
     }
   }
 
