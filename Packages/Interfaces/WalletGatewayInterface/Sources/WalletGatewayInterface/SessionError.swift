@@ -2,9 +2,10 @@
 //
 // SPDX-License-Identifier: EUPL-1.2
 
+import ErrorReportingInterface
 import Foundation
 
-public enum SessionError: LocalizedError {
+public enum SessionError: LocalizedError, ErrorDetailsProviding {
   case noAccountId
   case noKeyId
   case problem(ProblemDetails)
@@ -28,5 +29,13 @@ public enum SessionError: LocalizedError {
       case .undecodableResponseBody:
         "Något gick fel. Försök igen senare."
     }
+  }
+
+  public var errorDetails: ErrorDetails {
+    guard case let .problem(details) = self else {
+      return ErrorDetails()
+    }
+
+    return details.errorDetails
   }
 }

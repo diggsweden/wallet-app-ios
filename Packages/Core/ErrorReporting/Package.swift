@@ -23,10 +23,6 @@ let package = Package(
       name: "ErrorReportingInterface",
       path: "../../Interfaces/ErrorReportingInterface",
     ),
-    .package(name: "OpenId4VCInterface", path: "../../Interfaces/OpenId4VCInterface"),
-    .package(name: "WalletGatewayInterface", path: "../../Interfaces/WalletGatewayInterface"),
-    .package(name: "WalletMacros", path: "../../WalletMacros"),
-    .package(name: "WalletNetworking", path: "../WalletNetworking"),
   ],
   targets: [
     .target(
@@ -34,8 +30,6 @@ let package = Package(
       dependencies: [
         .product(name: "AppInfo", package: "AppInfo"),
         .product(name: "ErrorReportingInterface", package: "ErrorReportingInterface"),
-        .product(name: "WalletGatewayInterface", package: "WalletGatewayInterface"),
-        .product(name: "WalletNetworking", package: "WalletNetworking"),
       ],
     ),
     .testTarget(
@@ -44,10 +38,6 @@ let package = Package(
         "ErrorReporting",
         .product(name: "AppInfo", package: "AppInfo"),
         .product(name: "ErrorReportingInterface", package: "ErrorReportingInterface"),
-        .product(name: "OpenId4VCInterface", package: "OpenId4VCInterface"),
-        .product(name: "WalletGatewayInterface", package: "WalletGatewayInterface"),
-        .product(name: "WalletMacros", package: "WalletMacros"),
-        .product(name: "WalletNetworking", package: "WalletNetworking"),
       ],
     ),
   ],

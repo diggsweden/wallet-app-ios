@@ -2,9 +2,10 @@
 //
 // SPDX-License-Identifier: EUPL-1.2
 
+import ErrorReportingInterface
 import Foundation
 
-public enum GatewayError: LocalizedError {
+public enum GatewayError: LocalizedError, ErrorDetailsProviding {
   case invalidResponse
   case undecodableResponseBody
   case missingKeyIdentifier
@@ -40,5 +41,13 @@ public enum GatewayError: LocalizedError {
       case .notFound:
         "Resursen kunde inte hittas."
     }
+  }
+
+  public var errorDetails: ErrorDetails {
+    guard case let .problem(details) = self else {
+      return ErrorDetails()
+    }
+
+    return details.errorDetails
   }
 }

@@ -2,9 +2,10 @@
 //
 // SPDX-License-Identifier: EUPL-1.2
 
+import ErrorReportingInterface
 import Foundation
 
-public enum HTTPError: LocalizedError {
+public enum HTTPError: LocalizedError, ErrorDetailsProviding {
   case http(response: HTTPURLResponse, body: Data?)
   case transport(underlying: Error, url: URL?)
   case decoding(underlying: Error, url: URL?)
