@@ -2,7 +2,6 @@
 //
 // SPDX-License-Identifier: EUPL-1.2
 
-import AuthenticationServices
 import DesignSystem
 import ErrorReporting
 import SwiftUI
@@ -10,10 +9,14 @@ import UIComponents
 
 struct PidSetupView: View {
   @State private var viewModel: PidSetupViewModel
-  @Environment(\.webAuthenticationSession) private var webAuthSession
 
-  init(onSubmit: @escaping (String) -> Void) {
-    _viewModel = State(wrappedValue: PidSetupViewModel(onSubmit: onSubmit))
+  init(
+    fetchOffer: @escaping () async throws -> String?,
+    onSubmit: @escaping (String) -> Void,
+  ) {
+    _viewModel = State(
+      wrappedValue: PidSetupViewModel(fetchOffer: fetchOffer, onSubmit: onSubmit)
+    )
   }
 
   var body: some View {
@@ -60,7 +63,7 @@ struct PidSetupView: View {
           label: "Försök igen",
           accessibilityHint: "Använd knappen för att försöka igen",
           action: {
-            Task { await viewModel.fetchPid(authenticate: webAuthSession.authenticator) }
+            Task { await viewModel.fetchPid() }
           },
         ),
         errorInfo: caught.errorInfo,
@@ -73,7 +76,7 @@ struct PidSetupView: View {
     // TODO: ProgressView in label while loading
     PrimaryButton("Begär personuppgifter", icon: "arrow.up.forward.app") {
       Task {
-        await viewModel.fetchPid(authenticate: webAuthSession.authenticator)
+        await viewModel.fetchPid()
       }
     }
     .padding(.horizontal, 16)
@@ -81,5 +84,5 @@ struct PidSetupView: View {
 }
 
 #Preview {
-  PidSetupView { _ in }.themed
+  PidSetupView(fetchOffer: { nil }, onSubmit: { _ in }).themed
 }

@@ -6,6 +6,7 @@
 
 import CredentialInterfaces
 import Foundation
+import Issuance
 import OpenId4VCInterface
 import Testing
 import WalletMacros

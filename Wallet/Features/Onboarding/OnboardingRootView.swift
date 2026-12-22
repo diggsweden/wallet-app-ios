@@ -15,8 +15,7 @@ struct OnboardingRootView<IssuanceContent: View>: View {
   private let gatewayApiClient: any GatewayApi & HSMTransport
   private let onOpenSettings: () -> Void
   private let issuanceBar: PrimaryBarModel?
-  private let onStartIssuance:
-    (_ credentialOfferUri: String, _ onCancel: @escaping () async -> Void) -> Void
+  private let issuanceActions: OnboardingIssuanceActions
   private let issuanceContent: IssuanceContent
 
   @Environment(\.theme) private var theme
@@ -31,17 +30,13 @@ struct OnboardingRootView<IssuanceContent: View>: View {
     actions: OnboardingActions,
     onOpenSettings: @escaping () -> Void,
     issuanceBar: PrimaryBarModel?,
-    onStartIssuance:
-      @escaping (
-        _ credentialOfferUri: String,
-        _ onCancel: @escaping () async -> Void,
-      ) -> Void,
+    issuanceActions: OnboardingIssuanceActions,
     @ViewBuilder issuanceContent: () -> IssuanceContent,
   ) {
     self.gatewayApiClient = gatewayApiClient
     self.onOpenSettings = onOpenSettings
     self.issuanceBar = issuanceBar
-    self.onStartIssuance = onStartIssuance
+    self.issuanceActions = issuanceActions
     self.issuanceContent = issuanceContent()
     _viewModel = State(
       wrappedValue: .init(
@@ -190,8 +185,9 @@ struct OnboardingRootView<IssuanceContent: View>: View {
         .padding(.top, 30)
 
       case .pid:
-        PidSetupView { [viewModel, onStartIssuance] credentialOfferUri in
-          onStartIssuance(credentialOfferUri) { await viewModel.reset() }
+        PidSetupView(fetchOffer: issuanceActions.fetchPidOffer) {
+          [viewModel, issuanceActions] credentialOfferUri in
+          issuanceActions.onStartIssuance(credentialOfferUri) { await viewModel.reset() }
           viewModel.next(from: .pid)
         }
         .padding(.top, 30)
