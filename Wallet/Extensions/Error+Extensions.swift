@@ -13,8 +13,4 @@ extension Error {
   var isWebAuthCancellation: Bool {
     (self as? ASWebAuthenticationSessionError)?.code == .canceledLogin
   }
-
-  func toErrorEvent() -> ErrorEvent {
-    .init(self.message)
-  }
 }
