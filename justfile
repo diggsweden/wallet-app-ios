@@ -86,7 +86,7 @@ open:
 # Build debug (simulator)
 [group('build')]
 build:
-    xcodebuild -workspace {{ xcode_workspace }} -scheme "{{ xcode_scheme }}" -configuration Debug -destination 'platform=iOS Simulator,name=iPhone 15' build
+    xcodebuild -workspace {{xcode_workspace}} -scheme "{{xcode_scheme}}" -configuration Debug -destination "$(./scripts/simulator-destination.sh)" build
 
 # Build release
 [group('build')]
@@ -96,7 +96,7 @@ build-release:
 # Build for testing
 [group('build')]
 build-for-testing:
-    xcodebuild -workspace {{ xcode_workspace }} -scheme "{{ xcode_scheme }}" -destination 'platform=iOS Simulator,name=iPhone 15' build-for-testing
+    xcodebuild -workspace {{xcode_workspace}} -scheme "{{xcode_scheme}}" -destination "$(./scripts/simulator-destination.sh)" build-for-testing
 
 # Clean build artifacts
 [group('build')]
@@ -106,17 +106,17 @@ build-clean:
 # Run unit tests
 [group('build')]
 test:
-    xcodebuild -workspace {{ xcode_workspace }} -scheme "{{ xcode_scheme }}" -destination 'platform=iOS Simulator,name=iPhone 15' test
+    xcodebuild -workspace {{xcode_workspace}} -scheme "{{xcode_scheme}}" -destination "$(./scripts/simulator-destination.sh)" test
 
 # Run Swift package unit tests
 [group('build')]
 test-packages:
-    xcodebuild -workspace {{ xcode_workspace }} -scheme PackageTests -destination 'platform=iOS Simulator,name=iPhone 15' test
+    xcodebuild -workspace {{xcode_workspace}} -scheme PackageTests -destination "$(./scripts/simulator-destination.sh)" test
 
 # Run snapshot tests
 [group('build')]
 test-snapshots:
-    xcodebuild -workspace {{ xcode_workspace }} -scheme WalletSnapshotTests -destination 'platform=iOS Simulator,name=iPhone 15' test
+    xcodebuild -workspace {{xcode_workspace}} -scheme WalletSnapshotTests -destination "$(./scripts/simulator-destination.sh)" test
 
 # Run the new-package tool's tests (macOS, no simulator)
 [group('build')]
@@ -126,7 +126,7 @@ test-new-package:
 # Run UI tests
 [group('build')]
 test-ui:
-    xcodebuild -workspace {{ xcode_workspace }} -scheme "{{ xcode_scheme }}" -destination 'platform=iOS Simulator,name=iPhone 15' -only-testing:WalletUITests test
+    xcodebuild -workspace {{xcode_workspace}} -scheme "{{xcode_scheme}}" -destination "$(./scripts/simulator-destination.sh)" -only-testing:WalletUITests test
 
 # ==================================================================================== #
 # SCHEMA - SwiftData schema versions and migrations
