@@ -22,11 +22,18 @@ let package = Package(
     ),
   ],
   dependencies: [
-    .package(name: "WalletMacros", path: "../../WalletMacros")
+    .package(
+      name: "ErrorReportingInterface",
+      path: "../../Interfaces/ErrorReportingInterface",
+    ),
+    .package(name: "WalletMacros", path: "../../WalletMacros"),
   ],
   targets: [
     .target(
-      name: "WalletNetworking"
+      name: "WalletNetworking",
+      dependencies: [
+        .product(name: "ErrorReportingInterface", package: "ErrorReportingInterface")
+      ],
     ),
     .target(
       name: "WalletNetworkingTestSupport",

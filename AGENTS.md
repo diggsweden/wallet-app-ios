@@ -22,7 +22,9 @@ Stack: iOS 17.6+, Xcode 27.2+, Swift 6, SwiftUI, SwiftData.
       (`VerifiableCredentialIssuing`, `PresentationFlow`, `ProofSigner`)
     - `CredentialInterfaces`: shared credential and claim models
     - `WalletGatewayInterface`: protocols and errors the gateway exposes
-    - `ErrorReportingInterface`: `ErrorInfo`, the data an error report shows
+    - `ErrorReportingInterface`: `ErrorInfo`, the data an error report shows,
+      and `ErrorDetailsProviding`, which error types adopt to describe
+      themselves
   - `Core/`: shared logic that features and the app build on
     - `SdJwt`: SD-JWT VC parsing into claims
     - `Trust`: registration certificates, trust lists, validation
