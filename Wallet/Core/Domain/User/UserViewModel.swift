@@ -6,6 +6,7 @@ import CredentialInterfaces
 import SwiftAccessMechanism
 import SwiftUI
 import User
+import WalletSecurity
 
 @MainActor
 @Observable

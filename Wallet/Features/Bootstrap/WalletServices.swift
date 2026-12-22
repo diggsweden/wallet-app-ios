@@ -7,6 +7,7 @@ import SwiftAccessMechanism
 import User
 import WalletGateway
 import WalletGatewayInterface
+import WalletSecurity
 
 struct WalletServices: Sendable {
   let userStore: UserStore

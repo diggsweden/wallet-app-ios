@@ -9,6 +9,7 @@ import Foundation
 import OpenId4VCInterface
 import Testing
 import WalletMacros
+import WalletSecurity
 
 @testable import WalletDemo
 

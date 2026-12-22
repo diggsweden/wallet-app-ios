@@ -6,8 +6,8 @@ import CryptoKit
 import Foundation
 import Security
 
-enum SigningKeyStore {
-  enum KeyTag: String, CaseIterable {
+public enum SigningKeyStore {
+  public enum KeyTag: String, CaseIterable {
     case deviceKey = "device_key"
     case walletKey = "wallet_key"
 
@@ -16,20 +16,22 @@ enum SigningKeyStore {
 
   private static let keychainService = "se.digg.wallet.keys"
 
-  static func getOrCreateKey(withTag tag: KeyTag) throws -> SecureEnclave.P256.Signing.PrivateKey {
+  public static func getOrCreateKey(
+    withTag tag: KeyTag
+  ) throws -> SecureEnclave.P256.Signing.PrivateKey {
     if let existing = try? fetchKey(withTag: tag) {
       return existing
     }
     return try generateKey(withTag: tag)
   }
 
-  static func deleteAll() throws {
+  public static func deleteAll() throws {
     for tag in KeyTag.allCases {
       try deleteKey(withTag: tag)
     }
   }
 
-  static func hasKey(withTag tag: KeyTag) -> Bool {
+  public static func hasKey(withTag tag: KeyTag) -> Bool {
     (try? fetchKeyData(forTag: tag)) != nil
   }
 

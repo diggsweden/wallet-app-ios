@@ -10,6 +10,7 @@ import Presentation
 import SwiftAccessMechanism
 import Trust
 import User
+import WalletSecurity
 
 @MainActor
 @Observable

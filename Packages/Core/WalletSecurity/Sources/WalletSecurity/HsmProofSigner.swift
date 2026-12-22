@@ -13,27 +13,27 @@ enum HsmSignerError: Error {
   case noKey
 }
 
-actor HsmProofSigner: ProofSigner, ProofKeyStore {
+public actor HsmProofSigner: ProofSigner, ProofKeyStore {
   private var client: BFFHttpClient?
   private let transport: any HSMTransport
   private let parameters: HsmServerParameters?
   private let pin: String
 
-  init(transport: any HSMTransport, parameters: HsmServerParameters?, pin: String) {
+  public init(transport: any HSMTransport, parameters: HsmServerParameters?, pin: String) {
     self.transport = transport
     self.parameters = parameters
     self.pin = pin
   }
 
-  func sign(_ signingInput: Data, keyId: ProofKey.ID) async throws -> String {
+  public func sign(_ signingInput: Data, keyId: ProofKey.ID) async throws -> String {
     try await getClient().sign(hsmKeyId: keyId.rawValue, data: signingInput).signature
   }
 
-  func authenticate() async throws {
+  public func authenticate() async throws {
     client = try await makeAuthenticatedClient()
   }
 
-  func createKey() async throws -> ProofKey {
+  public func createKey() async throws -> ProofKey {
     let key = try await getClient().createHsmKey().public_key
 
     guard let keyId = key.kid else {
@@ -45,7 +45,7 @@ actor HsmProofSigner: ProofSigner, ProofKeyStore {
     return ProofKey(id: .init(keyId), publicKey: walletJoseJwk)
   }
 
-  func deleteKey(id: ProofKey.ID) async throws {
+  public func deleteKey(id: ProofKey.ID) async throws {
     try await getClient().deleteKey(hsmKeyId: id.rawValue)
   }
 

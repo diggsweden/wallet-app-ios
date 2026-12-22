@@ -6,10 +6,14 @@ import Jose
 import OpenId4VCInterface
 import WalletGatewayInterface
 
-struct WalletInstanceAttestationProvider: WalletInstanceAttestationProviding {
+public struct WalletInstanceAttestationProvider: WalletInstanceAttestationProviding {
   let gatewayApiClient: any GatewayApi
 
-  func walletInstanceAttestation(for publicKey: WalletJoseJWK) async throws -> String {
+  public init(gatewayApiClient: any GatewayApi) {
+    self.gatewayApiClient = gatewayApiClient
+  }
+
+  public func walletInstanceAttestation(for publicKey: WalletJoseJWK) async throws -> String {
     try await gatewayApiClient.getWalletInstanceAttestation(key: publicKey.toPublicKeyComponents())
   }
 }

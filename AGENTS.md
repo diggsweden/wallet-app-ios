@@ -34,6 +34,8 @@ Stack: iOS 17.6+, Xcode 27.2+, Swift 6, SwiftUI, SwiftData.
     - `User`: SwiftData `UserStore`, versioned schemas and migrations
     - `AppInfo`: app version, OS version, device model and network type
     - `ErrorReporting`: `CaughtError` and its mapping to `ErrorInfo`
+    - `WalletSecurity`: keychain key stores, the HSM proof signer, the session
+      signer and the attestation providers
   - `Features/`: one package per feature
     - `Issuance` / `Presentation`: OpenID4VCI / OpenID4VP sessions
     - `QRScanner`: QR code scanner UI
