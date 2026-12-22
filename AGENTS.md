@@ -29,6 +29,7 @@ Stack: iOS 17.6+, Xcode 27.2+, Swift 6, SwiftUI, SwiftData.
     - `WalletNetworking`: `NetworkClient` and request authorization
     - `WalletGateway`: OpenAPI-generated gateway client and session auth
     - `User`: SwiftData `UserStore`, versioned schemas and migrations
+    - `AppInfo`: app version, OS version, device model and network type
   - `Features/`: one package per feature
     - `Issuance` / `Presentation`: OpenID4VCI / OpenID4VP sessions
     - `QRScanner`: QR code scanner UI

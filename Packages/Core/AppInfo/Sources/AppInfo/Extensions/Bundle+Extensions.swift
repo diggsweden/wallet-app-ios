@@ -26,16 +26,14 @@ extension Bundle {
   }
 
   var variantLabel: String? {
-    #if LOCALHOST
-      return "local"
-    #elseif DEBUG
-      return "demo"
-    #else
+    guard let variant = infoDictionary?["APP_VARIANT"] as? String, !variant.isEmpty else {
       return nil
-    #endif
+    }
+
+    return variant
   }
 
-  var displayVersion: String {
+  public var displayVersion: String {
     guard let variantLabel else {
       return fullVersion
     }
