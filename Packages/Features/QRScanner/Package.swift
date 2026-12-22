@@ -18,13 +18,18 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(name: "DesignSystem", path: "../../Design/DesignSystem")
+    .package(name: "DesignSystem", path: "../../Design/DesignSystem"),
+    .package(name: "UIComponents", path: "../../Design/UIComponents"),
   ],
   targets: [
     .target(
       name: "QRScanner",
       dependencies: [
-        .product(name: "DesignSystem", package: "DesignSystem")
+        .product(name: "DesignSystem", package: "DesignSystem"),
+        .product(name: "UIComponents", package: "UIComponents"),
+      ],
+      resources: [
+        .process("Resources")
       ],
     ),
     .testTarget(
