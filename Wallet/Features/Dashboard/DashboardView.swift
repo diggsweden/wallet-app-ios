@@ -11,9 +11,7 @@ import UIComponents
 struct DashboardView: View {
   let pid: SavedCredential?
   let credentials: [SavedCredential]
-  let onOpenSettings: () -> Void
-  let onScan: () -> Void
-  let onOpenCredential: (SavedCredential) -> Void
+  let actions: DashboardActions
   @Environment(\.openURL) private var openURL
   @Environment(\.theme) private var theme
 
@@ -28,7 +26,7 @@ struct DashboardView: View {
 
         if let pid {
           PidCardView(credential: pid) {
-            onOpenCredential(pid)
+            actions.onOpenCredential(pid)
           }
           .padding(5)
         }
@@ -42,7 +40,7 @@ struct DashboardView: View {
               .textStyle(.h2)
             ForEach(credentials, id: \.self) { credential in
               DocumentCardView(credential: credential) {
-                onOpenCredential(credential)
+                actions.onOpenCredential(credential)
               }
             }
           }
@@ -64,7 +62,7 @@ struct DashboardView: View {
       }
       ToolbarItem(placement: .topBarTrailing) {
         Button {
-          onOpenSettings()
+          actions.onOpenSettings()
         } label: {
           Image(systemName: "gearshape")
             .accessibilityLabel("Inställningar")
@@ -76,7 +74,7 @@ struct DashboardView: View {
       icon: "qrcode.viewfinder",
       horizontalPadding: Constants.qrCodeButtonPadding,
     ) {
-      onScan()
+      actions.onScan()
     }
     .background(.clear)
     .navigationBarTitleDisplayMode(.inline)
@@ -111,9 +109,11 @@ private extension DashboardView {
       DashboardView(
         pid: .previewPidCredential,
         credentials: [],
-        onOpenSettings: {},
-        onScan: {},
-        onOpenCredential: { _ in },
+        actions: .init(
+          onOpenSettings: {},
+          onScan: {},
+          onOpenCredential: { _ in },
+        ),
       )
       .defaultScreenStyle
       .themed
@@ -129,9 +129,11 @@ private extension DashboardView {
           .previewCredential(named: "Handlingar"),
           .previewCredential(named: "Biljetter"),
         ],
-        onOpenSettings: {},
-        onScan: {},
-        onOpenCredential: { _ in },
+        actions: .init(
+          onOpenSettings: {},
+          onScan: {},
+          onOpenCredential: { _ in },
+        ),
       )
       .defaultScreenStyle
       .themed

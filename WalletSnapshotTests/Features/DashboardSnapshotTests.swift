@@ -20,9 +20,11 @@ struct DashboardSnapshotTests {
         DashboardView(
           pid: pid,
           credentials: [],
-          onOpenSettings: {},
-          onScan: {},
-          onOpenCredential: { _ in },
+          actions: .init(
+            onOpenSettings: {},
+            onScan: {},
+            onOpenCredential: { _ in },
+          ),
         )
         .defaultScreenStyle
       }
@@ -40,9 +42,11 @@ struct DashboardSnapshotTests {
             document(named: "Handlingar"),
             document(named: "Biljetter"),
           ],
-          onOpenSettings: {},
-          onScan: {},
-          onOpenCredential: { _ in },
+          actions: .init(
+            onOpenSettings: {},
+            onScan: {},
+            onOpenCredential: { _ in },
+          ),
         )
         .defaultScreenStyle
       }

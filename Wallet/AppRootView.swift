@@ -58,9 +58,11 @@ private extension AppRootView {
       DashboardView(
         pid: user.credentials.first,
         credentials: Array(user.credentials.dropFirst()),
-        onOpenSettings: { router.presentedSheet = .settings },
-        onScan: { router.presentedFullScreenCover = .camera },
-        onOpenCredential: { router.go(to: .credentialDetails($0)) },
+        actions: .init(
+          onOpenSettings: { router.presentedSheet = .settings },
+          onScan: { router.presentedFullScreenCover = .camera },
+          onOpenCredential: { router.go(to: .credentialDetails($0)) },
+        ),
       )
     }
   }
