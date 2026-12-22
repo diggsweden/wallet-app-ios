@@ -17,17 +17,18 @@ Stack: iOS 17.6+, Xcode 27.2+, Swift 6, SwiftUI, SwiftData.
   `Features/` has one folder per screen flow.
 - `Packages/`: local SwiftPM packages that hold protocol, crypto, network and
   storage logic. No package depends on the app.
-  - `OpenId4VCInterface`: flow contracts the app consumes
-    (`VerifiableCredentialIssuing`, `PresentationFlow`, `ProofSigner`)
+  - `Interfaces/`: contracts that other packages and the app depend on
+    - `OpenId4VCInterface`: flow contracts the app consumes
+      (`VerifiableCredentialIssuing`, `PresentationFlow`, `ProofSigner`)
+    - `CredentialInterfaces`: shared credential and claim models
+    - `WalletGatewayInterface`: protocols and errors the gateway exposes
   - `Issuance` / `Presentation`: OpenID4VCI / OpenID4VP sessions
   - `SdJwt`: SD-JWT VC parsing into claims
   - `Trust`: registration certificates, trust lists, validation
   - `Jose`: JWT/JWE, JWK, DPoP
   - `WalletNetworking`: `NetworkClient` and request authorization
-  - `WalletGatewayApi/`: two packages. `WalletGateway` is the
-    OpenAPI-generated gateway client and session auth; `WalletGatewayInterface`
-    holds the protocols and errors it exposes
-  - `CredentialInterfaces`: shared credential and claim models
+  - `WalletGatewayApi/WalletGateway`: OpenAPI-generated gateway client and
+    session auth
   - `User`: SwiftData `UserStore`, versioned schemas and migrations
   - `DesignSystem`, `UIComponents`, `QRScanner`, `WalletMacros`: UI and tools
 - `WalletTests/`, `WalletSnapshotTests/`, `WalletUITests/`: app test targets.

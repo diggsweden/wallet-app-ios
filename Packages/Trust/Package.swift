@@ -18,10 +18,10 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(name: "CredentialInterfaces", path: "../CredentialInterfaces"),
-    .package(name: "WalletGatewayInterface", path: "../WalletGatewayApi/WalletGatewayInterface"),
+    .package(name: "CredentialInterfaces", path: "../Interfaces/CredentialInterfaces"),
+    .package(name: "WalletGatewayInterface", path: "../Interfaces/WalletGatewayInterface"),
     .package(name: "Jose", path: "../Jose"),
-    .package(name: "OpenId4VCInterface", path: "../OpenId4VCInterface"),
+    .package(name: "OpenId4VCInterface", path: "../Interfaces/OpenId4VCInterface"),
     .package(name: "WalletMacros", path: "../WalletMacros"),
   ],
   targets: [

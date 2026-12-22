@@ -26,7 +26,7 @@ let package = Package(
       url: "https://github.com/diggsweden/SwiftAccessMechanism.git",
       branch: "chore/spm-vendored-xcframework",
     ),
-    .package(name: "WalletGatewayInterface", path: "../WalletGatewayInterface"),
+    .package(name: "WalletGatewayInterface", path: "../../Interfaces/WalletGatewayInterface"),
   ],
   targets: [
     .target(
