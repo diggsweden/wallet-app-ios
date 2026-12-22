@@ -61,7 +61,9 @@ private extension AppRootView {
         actions: .init(
           onOpenSettings: { router.presentedSheet = .settings },
           onScan: { router.presentedFullScreenCover = .camera },
-          onOpenCredential: { router.go(to: .credentialDetails($0)) },
+          onOpenCredential: { credential in
+            router.go(to: .credentialDetails(credential))
+          },
         ),
       )
     }
