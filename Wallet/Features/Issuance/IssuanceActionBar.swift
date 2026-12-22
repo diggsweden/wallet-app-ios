@@ -13,23 +13,36 @@ struct IssuanceActionBar: ViewModifier {
   @Environment(\.webAuthenticationSession) private var webAuthSession
 
   func body(content: Content) -> some View {
-    content.primaryActionBar(model: model)
+    content.primaryActionBar(
+      model: PrimaryBarModel.issuance(
+        step: step,
+        onLogin: { await onLogin(webAuthSession.authenticator) },
+        onComplete: onComplete,
+      )
+    )
   }
+}
 
-  private var model: PrimaryBarModel? {
+extension PrimaryBarModel {
+  @MainActor
+  static func issuance(
+    step: IssuanceStep?,
+    onLogin: @escaping () async -> Void,
+    onComplete: @escaping () async -> Void,
+  ) -> PrimaryBarModel? {
     switch step {
       case .preparingToAuthorize:
-        return PrimaryBarModel("Logga in") {
-          Task { await onLogin(webAuthSession.authenticator) }
+        PrimaryBarModel("Logga in") {
+          Task { await onLogin() }
         }
 
       case .awaitingCompletion, .complete:
-        return PrimaryBarModel("Fortsätt") {
+        PrimaryBarModel("Fortsätt") {
           Task { await onComplete() }
         }
 
       default:
-        return nil
+        nil
     }
   }
 }
