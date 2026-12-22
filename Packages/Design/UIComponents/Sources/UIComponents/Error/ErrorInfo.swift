@@ -4,18 +4,18 @@
 
 import Foundation
 
-struct ErrorInfo: Sendable {
-  let code: String?
-  let message: String?
-  let endpoint: String?
-  let traceId: String?
-  let appVersion: String?
-  let timestamp: String?
-  let iosVersion: String?
-  let deviceModel: String?
-  let network: String?
+public struct ErrorInfo: Sendable {
+  public let code: String?
+  public let message: String?
+  public let endpoint: String?
+  public let traceId: String?
+  public let appVersion: String?
+  public let timestamp: String?
+  public let iosVersion: String?
+  public let deviceModel: String?
+  public let network: String?
 
-  init(
+  public init(
     code: String? = nil,
     message: String? = nil,
     endpoint: String? = nil,

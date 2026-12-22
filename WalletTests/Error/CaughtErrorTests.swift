@@ -5,6 +5,7 @@
 import Foundation
 import OpenId4VCInterface
 import Testing
+import UIComponents
 import WalletGatewayInterface
 import WalletMacros
 import WalletNetworking
