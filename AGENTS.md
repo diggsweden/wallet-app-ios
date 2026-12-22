@@ -93,6 +93,12 @@ Stack: iOS 17.6+, Xcode 27.2+, Swift 6, SwiftUI, SwiftData.
 ## Conventions
 
 - Put flow and protocol logic in `Packages/`, not `Wallet/Features/`.
+- Only `AppRootView` uses the `Router`. A feature never navigates to another
+  feature itself: it calls a closure the app passes in (`onOpenSettings`,
+  `onDismiss`, ...).
+- A type that takes three or more closures groups them in an `…Actions`
+  struct (`DashboardActions`, `IssuanceActions`). One or two stay plain
+  parameters.
 - Put test fakes in the `…TestSupport` target of the package that owns the
   protocol (e.g. `WalletNetworkingTestSupport`), so tests can import them
   without dependency cycles.

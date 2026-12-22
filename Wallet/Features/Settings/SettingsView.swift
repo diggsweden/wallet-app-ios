@@ -8,7 +8,6 @@ import SwiftUI
 struct SettingsView: View {
   private let showsLogout: Bool
   @Environment(\.dismiss) private var dismiss
-  @Environment(Router.self) private var router
   @Environment(\.openURL) private var openURL
   @Environment(\.theme) private var theme
   @State private var settingsViewModel: SettingsViewModel
@@ -125,15 +124,12 @@ private extension SettingsView {
 
   func onLogoutTap() {
     Task {
-      let didLogout = await settingsViewModel.logout()
-
-      if didLogout { router.reset() }
+      await settingsViewModel.logout()
     }
   }
 }
 
 #Preview {
   SettingsView {}
-    .environment(Router())
     .themed
 }
