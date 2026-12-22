@@ -6,16 +6,8 @@ import AuthenticationServices
 import Foundation
 import SwiftUI
 
-struct WebAuthRequest {
-  let url: URL
-  let callbackScheme: String
-}
-
-/// Returns the callback URL, or `nil` if the user cancelled the web session.
-typealias WebAuthenticator = @MainActor (WebAuthRequest) async throws -> URL?
-
 extension WebAuthenticationSession {
-  var authenticator: WebAuthenticator {
+  public var authenticator: WebAuthenticator {
     { request in
       do {
         return try await authenticate(
