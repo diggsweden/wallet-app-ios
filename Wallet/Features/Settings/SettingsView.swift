@@ -124,7 +124,7 @@ private extension SettingsView {
 
   func onLogoutTap() {
     Task {
-      _ = await settingsViewModel.logout()
+      await settingsViewModel.logout()
     }
   }
 }

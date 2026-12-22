@@ -38,15 +38,13 @@ final class SettingsViewModel {
   }
 
   @MainActor
-  func logout() async -> Bool {
+  func logout() async {
     hadLogoutError = false
 
     do {
       try await onLogout()
-      return true
     } catch {
       hadLogoutError = true
-      return false
     }
   }
 }
