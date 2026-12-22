@@ -4,6 +4,7 @@
 
 import AuthenticationServices
 import DesignSystem
+import ErrorReporting
 import SwiftUI
 import UIComponents
 
@@ -55,7 +56,6 @@ struct PidSetupView: View {
   private func errorView(caught: CaughtError) -> some View {
     ErrorView(
       model: .init(
-        caughtError: caught,
         primaryButton: .init(
           label: "Försök igen",
           accessibilityHint: "Använd knappen för att försöka igen",
@@ -63,6 +63,7 @@ struct PidSetupView: View {
             Task { await viewModel.fetchPid(authenticate: webAuthSession.authenticator) }
           },
         ),
+        errorInfo: caught.errorInfo,
       )
     )
   }

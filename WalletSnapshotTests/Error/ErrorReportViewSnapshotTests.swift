@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: EUPL-1.2
 
+import ErrorReportingInterface
 import Testing
 
 @testable import UIComponents

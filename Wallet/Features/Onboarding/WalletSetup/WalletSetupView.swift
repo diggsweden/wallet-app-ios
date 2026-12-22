@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: EUPL-1.2
 
 import DesignSystem
+import ErrorReporting
 import SDWebImageSwiftUI
 import SwiftAccessMechanism
 import SwiftUI
@@ -73,12 +74,12 @@ struct WalletSetupContent: View {
   private func errorView(caught: CaughtError) -> some View {
     ErrorView(
       model: .init(
-        caughtError: caught,
         primaryButton: .init(
           label: "Försök igen",
           accessibilityHint: "Använd knappen för att försöka igen",
           action: onRetry,
         ),
+        errorInfo: caught.errorInfo,
       )
     )
   }

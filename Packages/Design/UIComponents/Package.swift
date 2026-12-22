@@ -20,6 +20,7 @@ let package = Package(
   dependencies: [
     .package(name: "CredentialInterfaces", path: "../../Interfaces/CredentialInterfaces"),
     .package(name: "DesignSystem", path: "../DesignSystem"),
+    .package(name: "ErrorReportingInterface", path: "../../Interfaces/ErrorReportingInterface"),
   ],
   targets: [
     .target(
@@ -27,6 +28,7 @@ let package = Package(
       dependencies: [
         .product(name: "CredentialInterfaces", package: "CredentialInterfaces"),
         .product(name: "DesignSystem", package: "DesignSystem"),
+        .product(name: "ErrorReportingInterface", package: "ErrorReportingInterface"),
       ],
       resources: [
         .process("Resources")

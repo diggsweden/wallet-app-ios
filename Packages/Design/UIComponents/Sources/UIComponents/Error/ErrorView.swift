@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: EUPL-1.2
 
 import DesignSystem
+import ErrorReportingInterface
 import SwiftUI
 
 public struct ErrorView: View {

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: EUPL-1.2
 
 import DesignSystem
+import ErrorReporting
 import SwiftUI
 import UIComponents
 
@@ -59,7 +60,6 @@ struct BootstrapView: View {
     NavigationStack {
       ErrorView(
         model: .init(
-          caughtError: caught,
           title: title,
           subtitle: subtitle,
           primaryButton: .init(
@@ -77,6 +77,7 @@ struct BootstrapView: View {
                 }
               },
             ) : nil,
+          errorInfo: caught.errorInfo,
         )
       )
       .padding(.horizontal, theme.horizontalPadding)
