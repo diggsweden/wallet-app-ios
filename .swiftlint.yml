@@ -125,3 +125,27 @@ identifier_name:
     - "175"
     - "`175`"
 
+custom_rules:
+  no_swiftui_in_domain:
+    name: "No SwiftUI in Domain"
+    included: "Packages/.*/Sources/.*/Domain/.*\\.swift"
+    regex: "^[ \\t]*((@\\w+|public|package|internal|fileprivate|private)[ \\t]+)*import[ \\t]+((struct|class|enum|protocol|typealias|func|var|let)[ \\t]+)?+SwiftUI\\b"
+    message: "Files under Domain/ must not import SwiftUI. Views belong under UI/."
+    severity: error
+  interface_value_types_only:
+    name: "Interface value types only"
+    included: "Packages/Interfaces/[^/]+/Sources/(?![^/]+TestSupport/).*\\.swift"
+    regex: "^[ \\t]*(@?\\w+(\\([^)]*\\))?[ \\t]+)*(class|actor)[ \\t]+(?!func\\b|var\\b|let\\b|subscript\\b)\\w+"
+    excluded_match_kinds:
+      - comment
+      - doccomment
+      - string
+    message: "Interface modules may only declare structs, enums, protocols and typealiases."
+    severity: error
+  interface_imports:
+    name: "Interface imports"
+    included: "Packages/Interfaces/[^/]+/Sources/(?![^/]+TestSupport/).*\\.swift"
+    regex: "^[ \\t]*((@\\w+|public|package|internal|fileprivate|private)[ \\t]+)*import[ \\t]+((struct|class|enum|protocol|typealias|func|var|let)[ \\t]+)?+(?!(Foundation|\\w+Interfaces?|Jose)\\b)\\w+"
+    message: "Interface modules may only import Foundation and other interface modules."
+    severity: error
+
