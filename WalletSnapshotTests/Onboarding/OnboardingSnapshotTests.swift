@@ -4,12 +4,11 @@
 
 import Foundation
 import SwiftAccessMechanism
+import SwiftUI
 import Testing
-import Trust
 import UIComponents
 import WalletGatewayInterface
 
-@testable import User
 @testable import WalletDemo
 
 @MainActor
@@ -52,35 +51,22 @@ struct OnboardingSnapshotTests {
 }
 
 private extension OnboardingSnapshotTests {
-  func onboardingRootView(step: OnboardingStep) -> OnboardingRootView {
+  func onboardingRootView(step: OnboardingStep) -> some View {
     OnboardingRootView(
       gatewayApiClient: SnapshotGateway(),
-      userSnapshot: UserSnapshot(
-        accountId: nil,
-        credentials: [],
-        hsmServerParameters: nil,
-        isOnboardingCompleted: false,
-        isReset: false,
-        backendGeneration: nil,
-      ),
-      trustStore: SnapshotTrustStore(),
       initialStep: step,
       actions: OnboardingActions(
         signIn: { _ in },
-        saveCredential: { _ in },
         resetSession: {},
         saveHsmServerParameters: { _ in },
         saveBackendGeneration: { _ in },
-        onComplete: {},
       ),
       onOpenSettings: {},
+      issuanceBar: nil,
+      onStartIssuance: { _, _ in },
+      issuanceContent: { EmptyView() },
     )
   }
-}
-
-private struct SnapshotTrustStore: TrustStoreInterface {
-  func getTrustAnchors(for serviceType: String) -> [SecCertificate] { [] }
-  func getAllTrustAnchors() -> [SecCertificate] { [] }
 }
 
 private struct SnapshotGateway: GatewayApi, HSMTransport {
