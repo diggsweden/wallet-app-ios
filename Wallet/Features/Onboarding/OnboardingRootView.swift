@@ -7,37 +7,42 @@ import DesignSystem
 import SwiftAccessMechanism
 import SwiftData
 import SwiftUI
-import Trust
 import UIComponents
-import User
 import WalletGatewayInterface
 import WalletMacros
 
-struct OnboardingRootView: View {
+struct OnboardingRootView<IssuanceContent: View>: View {
   private let gatewayApiClient: any GatewayApi & HSMTransport
-  private let userSnapshot: UserSnapshot
-  private let trustStore: any TrustStoreInterface
   private let onOpenSettings: () -> Void
+  private let issuanceBar: PrimaryBarModel?
+  private let onStartIssuance:
+    (_ credentialOfferUri: String, _ onCancel: @escaping () async -> Void) -> Void
+  private let issuanceContent: IssuanceContent
 
   @Environment(\.theme) private var theme
   @Environment(\.orientation) private var orientation
   @Environment(\.openURL) private var openURL
   @State private var viewModel: OnboardingViewModel
-  @State private var issuanceViewModel: IssuanceViewModel?
   @State private var isResetErrorAlertPresented = false
 
   init(
     gatewayApiClient: any GatewayApi & HSMTransport,
-    userSnapshot: UserSnapshot,
-    trustStore: any TrustStoreInterface,
     initialStep: OnboardingStep = .intro,
     actions: OnboardingActions,
     onOpenSettings: @escaping () -> Void,
+    issuanceBar: PrimaryBarModel?,
+    onStartIssuance:
+      @escaping (
+        _ credentialOfferUri: String,
+        _ onCancel: @escaping () async -> Void,
+      ) -> Void,
+    @ViewBuilder issuanceContent: () -> IssuanceContent,
   ) {
     self.gatewayApiClient = gatewayApiClient
-    self.userSnapshot = userSnapshot
-    self.trustStore = trustStore
     self.onOpenSettings = onOpenSettings
+    self.issuanceBar = issuanceBar
+    self.onStartIssuance = onStartIssuance
+    self.issuanceContent = issuanceContent()
     _viewModel = State(
       wrappedValue: .init(
         step: initialStep,
@@ -65,11 +70,7 @@ struct OnboardingRootView: View {
     .toolbar {
       toolbarContent
     }
-    .issuanceActionBar(
-      step: viewModel.step == .issueCredential ? issuanceViewModel?.state.activeStep : nil,
-      onLogin: { await issuanceViewModel?.login(authenticate: $0) },
-      onComplete: { await issuanceViewModel?.completeIssuance() },
-    )
+    .primaryActionBar(model: viewModel.step == .issueCredential ? issuanceBar : nil)
     .backGesture(isEnabled: viewModel.canGoBack()) {
       viewModel.back()
     }
@@ -190,19 +191,13 @@ struct OnboardingRootView: View {
 
       case .pid:
         PidSetupView { credentialOfferUri in
-          startIssuance(with: credentialOfferUri)
+          onStartIssuance(credentialOfferUri) { await viewModel.reset() }
           viewModel.next(from: .pid)
         }
         .padding(.top, 30)
 
       case .issueCredential:
-        if let issuanceViewModel {
-          IssuanceView(viewModel: issuanceViewModel, usesPinPrompt: false)
-        } else {
-          PidSetupView { credentialOfferUri in
-            startIssuance(with: credentialOfferUri)
-          }
-        }
+        issuanceContent
     }
   }
 
@@ -238,20 +233,6 @@ struct OnboardingRootView: View {
         }
       }
     }
-  }
-
-  private func startIssuance(with credentialOfferUri: String) {
-    issuanceViewModel = IssuanceViewModel(
-      credentialOfferUri: credentialOfferUri,
-      gatewayApiClient: gatewayApiClient,
-      hsmServerParameters: userSnapshot.hsmServerParameters,
-      trustStore: trustStore,
-      actions: .init(
-        onSaveCredential: viewModel.saveCredential,
-        onComplete: viewModel.onCompleteOnboarding,
-        onDismiss: { await viewModel.reset() },
-      ),
-    )
   }
 
   private func resetOnboarding() {

@@ -151,11 +151,9 @@ struct BootstrapViewModelTests {
     let onboarding = OnboardingViewModel(
       actions: .init(
         signIn: userViewModel.signIn,
-        saveCredential: userViewModel.saveCredential,
         resetSession: userViewModel.signOut,
         saveHsmServerParameters: userViewModel.saveHsmServerParameters,
         saveBackendGeneration: userViewModel.saveBackendGeneration,
-        onComplete: userViewModel.completeOnboarding,
       )
     )
     let service = BFFWalletSetupService(

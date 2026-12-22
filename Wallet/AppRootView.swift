@@ -40,18 +40,10 @@ private extension AppRootView {
   var rootView: some View {
     let user = userViewModel.user
     if !userViewModel.isOnboardingCompleted {
-      OnboardingRootView(
+      OnboardingFlowView(
         gatewayApiClient: gatewayApiClient,
-        userSnapshot: user,
         trustStore: trustStore,
-        actions: OnboardingActions(
-          signIn: userViewModel.signIn,
-          saveCredential: userViewModel.saveCredential,
-          resetSession: userViewModel.signOut,
-          saveHsmServerParameters: userViewModel.saveHsmServerParameters,
-          saveBackendGeneration: userViewModel.saveBackendGeneration,
-          onComplete: userViewModel.completeOnboarding,
-        ),
+        userViewModel: userViewModel,
         onOpenSettings: { router.presentedSheet = .settings },
       )
     } else {
