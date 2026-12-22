@@ -190,7 +190,7 @@ struct OnboardingRootView<IssuanceContent: View>: View {
         .padding(.top, 30)
 
       case .pid:
-        PidSetupView { credentialOfferUri in
+        PidSetupView { [viewModel, onStartIssuance] credentialOfferUri in
           onStartIssuance(credentialOfferUri) { await viewModel.reset() }
           viewModel.next(from: .pid)
         }
