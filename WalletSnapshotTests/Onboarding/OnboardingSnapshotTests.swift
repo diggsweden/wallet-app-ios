@@ -25,7 +25,7 @@ struct OnboardingSnapshotTests {
   @Test("PID")
   func pidSetup() {
     assertThemedSnapshots(
-      of: PidSetupView { _ in }.withToast,
+      of: PidSetupView(fetchOffer: { nil }, onSubmit: { _ in }).withToast,
       width: 360,
     )
   }
@@ -63,7 +63,10 @@ private extension OnboardingSnapshotTests {
       ),
       onOpenSettings: {},
       issuanceBar: nil,
-      onStartIssuance: { _, _ in },
+      issuanceActions: .init(
+        fetchPidOffer: { nil },
+        onStartIssuance: { _, _ in },
+      ),
       issuanceContent: { EmptyView() },
     )
   }

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: EUPL-1.2
 
 import AuthenticationServices
+import Issuance
 import SwiftUI
 import UIComponents
 

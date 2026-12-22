@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: EUPL-1.2
 
 import AuthenticationServices
+import Issuance
 import SwiftAccessMechanism
 import SwiftUI
 import Trust
@@ -29,7 +30,10 @@ struct OnboardingFlowView: View {
       ),
       onOpenSettings: onOpenSettings,
       issuanceBar: issuanceBar,
-      onStartIssuance: startIssuance,
+      issuanceActions: .init(
+        fetchPidOffer: fetchPidOffer,
+        onStartIssuance: startIssuance,
+      ),
     ) {
       if let issuanceViewModel {
         IssuanceView(viewModel: issuanceViewModel, usesPinPrompt: false)
@@ -49,6 +53,11 @@ private extension OnboardingFlowView {
       onLogin: { await issuanceViewModel.login(authenticate: webAuthSession.authenticator) },
       onComplete: { await issuanceViewModel.completeIssuance() },
     )
+  }
+
+  func fetchPidOffer() async throws -> String? {
+    try await PidOfferFetcher(issuerUrl: AppConfig.pidIssuerUrl)
+      .fetchOffer(authenticate: webAuthSession.authenticator)
   }
 
   func startIssuance(credentialOfferUri: String, onCancel: @escaping () async -> Void) {
