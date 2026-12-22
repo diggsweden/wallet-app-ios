@@ -17,8 +17,8 @@ struct OnboardingRootView: View {
   private let gatewayApiClient: any GatewayApi & HSMTransport
   private let userSnapshot: UserSnapshot
   private let trustStore: any TrustStoreInterface
+  private let onOpenSettings: () -> Void
 
-  @Environment(Router.self) private var router
   @Environment(\.theme) private var theme
   @Environment(\.orientation) private var orientation
   @Environment(\.openURL) private var openURL
@@ -32,10 +32,12 @@ struct OnboardingRootView: View {
     trustStore: any TrustStoreInterface,
     initialStep: OnboardingStep = .intro,
     actions: OnboardingActions,
+    onOpenSettings: @escaping () -> Void,
   ) {
     self.gatewayApiClient = gatewayApiClient
     self.userSnapshot = userSnapshot
     self.trustStore = trustStore
+    self.onOpenSettings = onOpenSettings
     _viewModel = State(
       wrappedValue: .init(
         step: initialStep,
@@ -220,7 +222,7 @@ struct OnboardingRootView: View {
     if viewModel.step == .intro {
       ToolbarItem(placement: .topBarTrailing) {
         Button {
-          router.presentedSheet = .settings
+          onOpenSettings()
         } label: {
           Image(systemName: "gearshape")
             .accessibilityLabel("Inställningar")

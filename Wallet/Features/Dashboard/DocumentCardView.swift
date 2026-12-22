@@ -8,12 +8,12 @@ import SwiftUI
 
 struct DocumentCardView: View {
   let credential: SavedCredential
-  @Environment(Router.self) private var router
+  let onOpen: () -> Void
   @Environment(\.theme) private var theme
 
   var body: some View {
     Button {
-      router.go(to: .credentialDetails(credential))
+      onOpen()
     } label: {
       HStack(spacing: 10) {
         Image(systemName: "person.text.rectangle")
@@ -45,7 +45,6 @@ struct DocumentCardView: View {
     displayData: CredentialDisplayData(name: "Körkort"),
   )
 
-  DocumentCardView(credential: credential)
-    .environment(Router())
+  DocumentCardView(credential: credential) {}
     .themed
 }

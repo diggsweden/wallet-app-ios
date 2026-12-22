@@ -18,7 +18,7 @@ struct OnboardingSnapshotTests {
   @Test("Onboarding step", arguments: [OnboardingStep.intro, .pin, .verifyPin, .pid])
   func onboardingStep(_ step: OnboardingStep) {
     assertThemedDeviceSnapshots(
-      of: onboardingRootView(step: step).environment(Router()).withToast,
+      of: onboardingRootView(step: step).withToast,
       testName: String(describing: step),
     )
   }
@@ -73,6 +73,7 @@ private extension OnboardingSnapshotTests {
         saveBackendGeneration: { _ in },
         onComplete: {},
       ),
+      onOpenSettings: {},
     )
   }
 }

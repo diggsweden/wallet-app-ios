@@ -15,7 +15,7 @@ import User
 struct PresentationView: View {
   @State private var viewModel: PresentationViewModel
   @State private var presentedSheet: PresentationReviewSheet?
-  @Environment(Router.self) private var router
+  private let onDismiss: () -> Void
   @Environment(\.openURL) private var openURL
   @Environment(\.theme) private var theme
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -26,7 +26,9 @@ struct PresentationView: View {
     hsmTransport: any HSMTransport,
     hsmServerParameters: HsmServerParameters?,
     trustStore: any TrustStoreInterface,
+    onDismiss: @escaping () -> Void,
   ) {
+    self.onDismiss = onDismiss
     _viewModel = State(
       wrappedValue: .init(
         url: url,
@@ -170,7 +172,7 @@ private extension PresentationView {
         action: viewModel.goBack,
       )
     } else {
-      CloseButtonView(action: router.dismiss)
+      CloseButtonView(action: onDismiss)
     }
   }
 }
@@ -214,7 +216,7 @@ private extension PresentationView {
         PrimaryBarModel("Dela", icon: "paperplane", action: viewModel.share)
 
       case .success:
-        PrimaryBarModel("Klar", action: router.dismiss)
+        PrimaryBarModel("Klar", action: onDismiss)
 
       default:
         nil
@@ -227,7 +229,7 @@ private extension PresentationView {
         PrimaryBarModel(
           "Avbryt",
           accessibilityHint: "Avbryt begäran om uppgifter",
-          action: router.dismiss,
+          action: onDismiss,
         )
 
       default:
@@ -272,7 +274,7 @@ private extension PresentationView {
   func submitPresentation(_ pin: String) {
     Task {
       if let redirectUrl = await viewModel.sendPresentation(pin) {
-        router.dismiss()
+        onDismiss()
         openURL(redirectUrl)
       }
     }

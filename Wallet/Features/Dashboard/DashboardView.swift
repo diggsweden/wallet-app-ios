@@ -11,8 +11,10 @@ import UIComponents
 struct DashboardView: View {
   let pid: SavedCredential?
   let credentials: [SavedCredential]
+  let onOpenSettings: () -> Void
+  let onScan: () -> Void
+  let onOpenCredential: (SavedCredential) -> Void
   @Environment(\.openURL) private var openURL
-  @Environment(Router.self) private var router
   @Environment(\.theme) private var theme
 
   var body: some View {
@@ -25,8 +27,10 @@ struct DashboardView: View {
           .padding(.top, 20)
 
         if let pid {
-          PidCardView(credential: pid)
-            .padding(5)
+          PidCardView(credential: pid) {
+            onOpenCredential(pid)
+          }
+          .padding(5)
         }
 
         if !credentials.isEmpty {
@@ -37,7 +41,9 @@ struct DashboardView: View {
             Text("Handlingar")
               .textStyle(.h2)
             ForEach(credentials, id: \.self) { credential in
-              DocumentCardView(credential: credential)
+              DocumentCardView(credential: credential) {
+                onOpenCredential(credential)
+              }
             }
           }
         }
@@ -58,7 +64,7 @@ struct DashboardView: View {
       }
       ToolbarItem(placement: .topBarTrailing) {
         Button {
-          router.presentedSheet = .settings
+          onOpenSettings()
         } label: {
           Image(systemName: "gearshape")
             .accessibilityLabel("Inställningar")
@@ -70,7 +76,7 @@ struct DashboardView: View {
       icon: "qrcode.viewfinder",
       horizontalPadding: Constants.qrCodeButtonPadding,
     ) {
-      router.presentedFullScreenCover = .camera
+      onScan()
     }
     .background(.clear)
     .navigationBarTitleDisplayMode(.inline)
@@ -105,8 +111,10 @@ private extension DashboardView {
       DashboardView(
         pid: .previewPidCredential,
         credentials: [],
+        onOpenSettings: {},
+        onScan: {},
+        onOpenCredential: { _ in },
       )
-      .environment(Router())
       .defaultScreenStyle
       .themed
     }
@@ -121,8 +129,10 @@ private extension DashboardView {
           .previewCredential(named: "Handlingar"),
           .previewCredential(named: "Biljetter"),
         ],
+        onOpenSettings: {},
+        onScan: {},
+        onOpenCredential: { _ in },
       )
-      .environment(Router())
       .defaultScreenStyle
       .themed
     }

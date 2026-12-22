@@ -17,9 +17,14 @@ struct DashboardSnapshotTests {
   func pidOnly() {
     assertThemedDeviceSnapshots(
       of: NavigationStack {
-        DashboardView(pid: pid, credentials: [])
-          .environment(Router())
-          .defaultScreenStyle
+        DashboardView(
+          pid: pid,
+          credentials: [],
+          onOpenSettings: {},
+          onScan: {},
+          onOpenCredential: { _ in },
+        )
+        .defaultScreenStyle
       }
     )
   }
@@ -35,8 +40,10 @@ struct DashboardSnapshotTests {
             document(named: "Handlingar"),
             document(named: "Biljetter"),
           ],
+          onOpenSettings: {},
+          onScan: {},
+          onOpenCredential: { _ in },
         )
-        .environment(Router())
         .defaultScreenStyle
       }
     )
