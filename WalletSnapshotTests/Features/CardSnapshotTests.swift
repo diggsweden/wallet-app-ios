@@ -6,7 +6,7 @@ import CredentialInterfaces
 import Foundation
 import Testing
 
-@testable import WalletDemo
+@testable import Dashboard
 
 @MainActor
 @Suite("Card snapshots", .snapshots(record: .missing))

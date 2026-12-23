@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: EUPL-1.2
 
+import Dashboard
 import Issuance
 import Presentation
 import QRScanner
@@ -17,6 +18,7 @@ struct AppRootView: View {
   private let trustStore: any TrustStoreInterface
   @State private var userViewModel: UserViewModel
   @State private var router = Router()
+  @Environment(\.openURL) private var openURL
 
   init(appDependencies: AppDependencies) {
     _userViewModel = State(wrappedValue: appDependencies.userViewModel)
@@ -54,6 +56,7 @@ private extension AppRootView {
         credentials: Array(user.credentials.dropFirst()),
         actions: .init(
           onOpenSettings: { router.presentedSheet = .settings },
+          onAddDocument: { openURL(AppConfig.pidIssuerUrl) },
           onScan: { router.presentedFullScreenCover = .camera },
           onOpenCredential: { credential in
             router.go(to: .credentialDetails(credential))

@@ -112,6 +112,9 @@ packages:
   Onboarding:
     path: Packages/Features/Onboarding
     group: Packages/Features
+  Dashboard:
+    path: Packages/Features/Dashboard
+    group: Packages/Features
 
 targets:
   WalletDemo:
@@ -187,6 +190,8 @@ targets:
         product: WalletSecurity
       - package: Onboarding
         product: Onboarding
+      - package: Dashboard
+        product: Dashboard
     preBuildScripts:
       - name: SwiftLint
         path: scripts/swiftlint.sh
