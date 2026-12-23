@@ -6,6 +6,7 @@ import Dashboard
 import Issuance
 import Presentation
 import QRScanner
+import Settings
 import SwiftAccessMechanism
 import SwiftUI
 import Trust
