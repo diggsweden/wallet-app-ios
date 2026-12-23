@@ -6,13 +6,12 @@
 
 import CredentialInterfaces
 import Foundation
-import Issuance
 import OpenId4VCInterface
 import Testing
 import WalletMacros
 import WalletSecurity
 
-@testable import WalletDemo
+@testable import Issuance
 
 private extension IssuanceState {
   var currentStep: IssuanceStep? {

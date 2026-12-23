@@ -12,7 +12,7 @@ import Trust
 import WalletGatewayInterface
 import WalletMacros
 
-@testable import WalletDemo
+@testable import Issuance
 
 enum FakeError: Error {
   case intentional
