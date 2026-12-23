@@ -7,7 +7,7 @@ import Foundation
 import SwiftAccessMechanism
 import Testing
 
-@testable import WalletDemo
+@testable import Onboarding
 
 // MARK: - Mock
 

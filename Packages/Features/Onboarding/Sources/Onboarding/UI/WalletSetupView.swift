@@ -108,7 +108,7 @@ struct WalletSetupContent: View {
     stepLayout {
       AnimatedImage(
         name: "wallet-loading-transparent.webp",
-        bundle: .main,
+        bundle: .module,
         isAnimating: .constant(true),
       )
       .resizable()

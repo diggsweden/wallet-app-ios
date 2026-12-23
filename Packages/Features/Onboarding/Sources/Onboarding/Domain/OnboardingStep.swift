@@ -4,7 +4,7 @@
 
 import Foundation
 
-enum OnboardingStep: CaseIterable {
+public enum OnboardingStep: CaseIterable, Sendable {
   case intro
   case pin
   case verifyPin

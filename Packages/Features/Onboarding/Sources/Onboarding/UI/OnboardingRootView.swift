@@ -2,7 +2,6 @@
 //
 // SPDX-License-Identifier: EUPL-1.2
 
-import CredentialInterfaces
 import DesignSystem
 import SwiftAccessMechanism
 import SwiftData
@@ -11,7 +10,7 @@ import UIComponents
 import WalletGatewayInterface
 import WalletMacros
 
-struct OnboardingRootView<IssuanceContent: View>: View {
+public struct OnboardingRootView<IssuanceContent: View>: View {
   private let gatewayApiClient: any GatewayApi & HSMTransport
   private let onOpenSettings: () -> Void
   private let issuanceBar: PrimaryBarModel?
@@ -24,7 +23,7 @@ struct OnboardingRootView<IssuanceContent: View>: View {
   @State private var viewModel: OnboardingViewModel
   @State private var isResetErrorAlertPresented = false
 
-  init(
+  public init(
     gatewayApiClient: any GatewayApi & HSMTransport,
     initialStep: OnboardingStep = .intro,
     actions: OnboardingActions,
@@ -46,7 +45,7 @@ struct OnboardingRootView<IssuanceContent: View>: View {
     )
   }
 
-  var body: some View {
+  public var body: some View {
     SoftEdgeScrollView(fillsHeight: true) {
       adaptiveStack {
         if viewModel.step != .intro {

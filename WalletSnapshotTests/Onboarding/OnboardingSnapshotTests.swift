@@ -9,7 +9,7 @@ import Testing
 import UIComponents
 import WalletGatewayInterface
 
-@testable import WalletDemo
+@testable import Onboarding
 
 @MainActor
 @Suite("Onboarding snapshots", .snapshots(record: .missing))

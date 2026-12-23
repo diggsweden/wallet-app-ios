@@ -8,6 +8,7 @@ import SwiftData
 import Testing
 import WalletGatewayInterface
 
+@testable import Onboarding
 @testable import User
 @testable import WalletDemo
 
