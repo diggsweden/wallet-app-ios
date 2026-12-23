@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: EUPL-1.2
 
 import AuthenticationServices
-import Issuance
 import SwiftUI
 import UIComponents
 
@@ -26,7 +25,7 @@ struct IssuanceActionBar: ViewModifier {
 
 extension PrimaryBarModel {
   @MainActor
-  static func issuance(
+  public static func issuance(
     step: IssuanceStep?,
     onLogin: @escaping () async -> Void,
     onComplete: @escaping () async -> Void,

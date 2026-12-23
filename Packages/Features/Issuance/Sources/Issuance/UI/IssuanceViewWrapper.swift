@@ -11,11 +11,11 @@ import UIComponents
 import User
 import WalletGatewayInterface
 
-struct IssuanceViewWrapper: View {
+public struct IssuanceViewWrapper: View {
   @Environment(\.theme) private var theme
   @State private var viewModel: IssuanceViewModel
 
-  init(
+  public init(
     url: URL,
     gatewayApiClient: any GatewayApi & HSMTransport,
     hsmServerParameters: HsmServerParameters?,
@@ -33,7 +33,7 @@ struct IssuanceViewWrapper: View {
     )
   }
 
-  var body: some View {
+  public var body: some View {
     SoftEdgeScrollView(fillsHeight: true) {
       IssuanceView(
         viewModel: viewModel,

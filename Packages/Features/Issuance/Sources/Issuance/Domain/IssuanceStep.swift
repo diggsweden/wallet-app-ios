@@ -3,12 +3,11 @@
 // SPDX-License-Identifier: EUPL-1.2
 
 import CredentialInterfaces
-import Issuance
 import OpenId4VCInterface
 
-typealias ProofKeyManager = ProofSigner & ProofKeyStore & AnyObject
+public typealias ProofKeyManager = ProofSigner & ProofKeyStore & AnyObject
 
-enum IssuanceStep {
+public enum IssuanceStep {
   case loadingCredentialOffer
   case preparingToAuthorize
   case authorizing(WebAuthenticator)
@@ -71,7 +70,7 @@ extension IssuanceStep {
 }
 
 extension IssuanceStep: Equatable {
-  static func == (lhs: IssuanceStep, rhs: IssuanceStep) -> Bool {
+  public static func == (lhs: IssuanceStep, rhs: IssuanceStep) -> Bool {
     switch (lhs, rhs) {
       case (.loadingCredentialOffer, .loadingCredentialOffer):
         return true
