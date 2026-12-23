@@ -109,6 +109,9 @@ packages:
   WalletSecurity:
     path: Packages/Core/WalletSecurity
     group: Packages/Core
+  Onboarding:
+    path: Packages/Features/Onboarding
+    group: Packages/Features
 
 targets:
   WalletDemo:
@@ -182,6 +185,8 @@ targets:
         product: ErrorReportingInterface
       - package: WalletSecurity
         product: WalletSecurity
+      - package: Onboarding
+        product: Onboarding
     preBuildScripts:
       - name: SwiftLint
         path: scripts/swiftlint.sh
@@ -317,3 +322,4 @@ schemes:
         - package: UIComponents/UIComponentsTests
         - package: AppInfo/AppInfoTests
         - package: ErrorReporting/ErrorReportingTests
+        - package: Onboarding/OnboardingTests

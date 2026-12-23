@@ -4,6 +4,7 @@
 
 import AuthenticationServices
 import Issuance
+import Onboarding
 import SwiftAccessMechanism
 import SwiftUI
 import Trust

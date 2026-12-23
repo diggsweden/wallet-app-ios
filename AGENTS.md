@@ -41,6 +41,7 @@ Stack: iOS 17.6+, Xcode 27.2+, Swift 6, SwiftUI, SwiftData.
       session under `OpenId4VCI/`
     - `Presentation`: presentation screens and view model, plus the
       OpenID4VP session under `OpenId4VP/`
+    - `Onboarding`: onboarding screens, wallet setup and PIN setup
     - `QRScanner`: QR code scanner UI
   - `Design/`: `DesignSystem` (theme, colors, text styles) and `UIComponents`
     (reusable views and modifiers)
