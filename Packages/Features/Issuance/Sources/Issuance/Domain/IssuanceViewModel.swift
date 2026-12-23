@@ -5,7 +5,6 @@
 import CredentialInterfaces
 import ErrorReporting
 import Foundation
-import Issuance
 import OpenId4VCInterface
 import SwiftAccessMechanism
 import Trust
@@ -16,18 +15,18 @@ import WalletSecurity
 
 @MainActor
 @Observable
-final class IssuanceViewModel {
+public final class IssuanceViewModel {
   private let credentialOfferUri: String
   private var credentialIssuer: any VerifiableCredentialIssuing
   private let gatewayApiClient: any GatewayApi & HSMTransport
   private let actions: IssuanceActions
-  private(set) var state: IssuanceState = .idle
+  public private(set) var state: IssuanceState = .idle
   private var flowTask: Task<Void, Never>?
 
   private(set) var issuerDisplayData: IssuerDisplay?
   private let makeSigner: (_ pin: String) -> any ProofKeyManager
 
-  init(
+  public init(
     credentialOfferUri: String,
     gatewayApiClient: any GatewayApi & HSMTransport,
     hsmServerParameters: HsmServerParameters?,
@@ -67,7 +66,7 @@ final class IssuanceViewModel {
     await resume(from: step.retryStep)
   }
 
-  func login(authenticate: @escaping WebAuthenticator) async {
+  public func login(authenticate: @escaping WebAuthenticator) async {
     guard case .step(.preparingToAuthorize) = state else {
       return
     }
@@ -83,7 +82,7 @@ final class IssuanceViewModel {
     await resume(from: .authenticatingPin(makeSigner(pin)))
   }
 
-  func completeIssuance() async {
+  public func completeIssuance() async {
     guard case let .step(.awaitingCompletion(credential)) = state else {
       return
     }

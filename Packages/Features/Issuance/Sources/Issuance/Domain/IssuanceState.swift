@@ -4,12 +4,12 @@
 
 import ErrorReporting
 
-enum IssuanceState {
+public enum IssuanceState {
   case idle
   case step(IssuanceStep)
   case failed(at: IssuanceStep, CaughtError)
 
-  var activeStep: IssuanceStep? {
+  public var activeStep: IssuanceStep? {
     guard case let .step(step) = self else {
       return nil
     }

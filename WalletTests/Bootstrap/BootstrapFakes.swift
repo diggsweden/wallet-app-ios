@@ -10,6 +10,36 @@ import WalletGatewayInterface
 @testable import User
 @testable import WalletDemo
 
+/// Holds a step in flight until the test opens it, so the test can act mid-step.
+@MainActor
+final class Gate {
+  private var blocked: CheckedContinuation<Void, Never>?
+  private var arrival: CheckedContinuation<Void, Never>?
+
+  /// Called by the code under test; suspends until `open()`.
+  func pass() async {
+    await withCheckedContinuation { continuation in
+      blocked = continuation
+      arrival?.resume()
+      arrival = nil
+    }
+  }
+
+  /// Suspends until the code under test is waiting in `pass()`.
+  func reached() async {
+    guard blocked == nil else {
+      return
+    }
+
+    await withCheckedContinuation { arrival = $0 }
+  }
+
+  func open() {
+    blocked?.resume()
+    blocked = nil
+  }
+}
+
 extension BootstrapViewModelTests {
   func loadedDependencies(_ viewModel: BootstrapViewModel) -> AppDependencies? {
     guard case .ready(let dependencies) = viewModel.state else { return nil }

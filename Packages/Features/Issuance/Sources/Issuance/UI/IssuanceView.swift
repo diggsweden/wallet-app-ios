@@ -10,11 +10,16 @@ import OpenId4VCInterface
 import SwiftUI
 import UIComponents
 
-struct IssuanceView: View {
+public struct IssuanceView: View {
   let viewModel: IssuanceViewModel
   let usesPinPrompt: Bool
 
-  var body: some View {
+  public init(viewModel: IssuanceViewModel, usesPinPrompt: Bool) {
+    self.viewModel = viewModel
+    self.usesPinPrompt = usesPinPrompt
+  }
+
+  public var body: some View {
     VStack {
       switch viewModel.state {
         case .idle:

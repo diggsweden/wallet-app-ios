@@ -37,7 +37,9 @@ Stack: iOS 17.6+, Xcode 27.2+, Swift 6, SwiftUI, SwiftData.
     - `WalletSecurity`: keychain key stores, the HSM proof signer, the session
       signer and the attestation providers
   - `Features/`: one package per feature
-    - `Issuance` / `Presentation`: OpenID4VCI / OpenID4VP sessions
+    - `Issuance`: issuance screens and view model, plus the OpenID4VCI
+      session under `OpenId4VCI/`
+    - `Presentation`: OpenID4VP sessions
     - `QRScanner`: QR code scanner UI
   - `Design/`: `DesignSystem` (theme, colors, text styles) and `UIComponents`
     (reusable views and modifiers)
@@ -87,6 +89,8 @@ Stack: iOS 17.6+, Xcode 27.2+, Swift 6, SwiftUI, SwiftData.
 - Interface packages may only declare structs, enums, protocols and
   typealiases, and only import Foundation and other interface packages (lint
   rules; `…TestSupport` targets are exempt).
+- In the `Issuance` package only files under `OpenId4VCI/` may import
+  `OpenID4VCI` or `JOSESwift` (lint rule).
 - A SwiftData schema change needs a new schema version: scaffold it with
   `just migrate`.
 
