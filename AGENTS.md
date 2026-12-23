@@ -12,11 +12,14 @@ Stack: iOS 17.6+, Xcode 27.2+, Swift 6, SwiftUI, SwiftData.
 
 ## Layout
 
-- `Wallet/`: app target (UI, navigation, view models). `Core/` holds config,
-  `Navigation/` (`Route`, `Router`, deeplinks), services and errors.
-  `Features/` has one folder per screen flow.
-- `Packages/`: local SwiftPM packages that hold protocol, crypto, network and
-  storage logic. No package depends on the app.
+- `Wallet/`: app target, the composition root. It creates the dependencies,
+  owns navigation and wires the feature packages together: `WalletApp`,
+  `AppRootView`, `OnboardingFlowView`, `Core/` (`AppConfig`, `UserViewModel`,
+  `Navigation/` with `Route`, `Router` and deeplinks) and `Features/`
+  (`Bootstrap`, `AccountReset`).
+- `Packages/`: local SwiftPM packages that hold everything else: feature
+  screens and view models, protocol, crypto, network and storage logic. No
+  package depends on the app.
   - `Interfaces/`: contracts that other packages and the app depend on
     - `OpenId4VCInterface`: flow contracts the app consumes
       (`VerifiableCredentialIssuing`, `PresentationFlow`, `ProofSigner`)
@@ -100,7 +103,12 @@ Stack: iOS 17.6+, Xcode 27.2+, Swift 6, SwiftUI, SwiftData.
 
 ## Conventions
 
-- Put flow and protocol logic in `Packages/`, not `Wallet/Features/`.
+- New screens, view models and flow logic go in a package under `Packages/`,
+  not in `Wallet/`. The app only creates dependencies and passes them to the
+  features.
+- A feature package never imports another feature package. When one feature
+  needs another, the app passes it in as a view or a closure (see
+  `OnboardingFlowView`).
 - Only `AppRootView` uses the `Router`. A feature never navigates to another
   feature itself: it calls a closure the app passes in (`onOpenSettings`,
   `onDismiss`, ...).
