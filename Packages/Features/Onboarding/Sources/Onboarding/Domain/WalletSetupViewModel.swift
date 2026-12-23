@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: EUPL-1.2
 
 import ErrorReporting
-import SwiftUI
+import Observation
 
 @MainActor
 @Observable

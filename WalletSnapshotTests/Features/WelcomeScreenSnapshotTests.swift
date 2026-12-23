@@ -4,7 +4,7 @@
 
 import Testing
 
-@testable import WalletDemo
+@testable import Onboarding
 
 @MainActor
 @Suite("Welcome screen snapshots", .snapshots(record: .missing))
