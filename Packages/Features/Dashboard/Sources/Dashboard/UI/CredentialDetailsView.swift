@@ -8,12 +8,16 @@ import SdJwt
 import SwiftUI
 import UIComponents
 
-struct CredentialDetailsView: View {
+public struct CredentialDetailsView: View {
   @Environment(\.theme) private var theme
 
-  let credential: SavedCredential
+  private let credential: SavedCredential
 
-  var body: some View {
+  public init(credential: SavedCredential) {
+    self.credential = credential
+  }
+
+  public var body: some View {
     SoftEdgeScrollView {
       VStack(spacing: 30) {
         IssuerDisplayView(issuerDisplayData: credential.issuer)
