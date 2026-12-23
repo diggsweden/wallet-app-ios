@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: EUPL-1.2
 
 import Issuance
+import Presentation
 import QRScanner
 import SwiftAccessMechanism
 import SwiftUI

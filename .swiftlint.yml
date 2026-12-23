@@ -148,10 +148,9 @@ custom_rules:
     regex: "^[ \\t]*((@\\w+|public|package|internal|fileprivate|private)[ \\t]+)*import[ \\t]+((struct|class|enum|protocol|typealias|func|var|let)[ \\t]+)?+(?!(Foundation|\\w+Interfaces?|Jose)\\b)\\w+"
     message: "Interface modules may only import Foundation and other interface modules."
     severity: error
-  eudi_imports_in_openid4vci_only:
-    name: "EUDI imports in OpenId4VCI only"
-    included: "Packages/Features/Issuance/Sources/Issuance/(?!OpenId4VCI/).*\\.swift"
-    regex: "^[ \\t]*((@\\w+|public|package|internal|fileprivate|private)[ \\t]+)*import[ \\t]+((struct|class|enum|protocol|typealias|func|var|let)[ \\t]+)?+(OpenID4VCI|JOSESwift)\\b"
-    message: "Only files under OpenId4VCI/ may import OpenID4VCI or JOSESwift."
+  eudi_imports_in_openid4vc_folders_only:
+    name: "EUDI imports in OpenId4VCI and OpenId4VP only"
+    included: "Packages/Features/[^/]+/Sources/[^/]+/(?!OpenId4VCI/|OpenId4VP/).*\\.swift"
+    regex: "^[ \\t]*((@\\w+|public|package|internal|fileprivate|private)[ \\t]+)*import[ \\t]+((struct|class|enum|protocol|typealias|func|var|let)[ \\t]+)?+(OpenID4VCI|OpenID4VP|JOSESwift)\\b"
+    message: "Only files under OpenId4VCI/ or OpenId4VP/ may import OpenID4VCI, OpenID4VP or JOSESwift."
     severity: error
-

@@ -39,7 +39,8 @@ Stack: iOS 17.6+, Xcode 27.2+, Swift 6, SwiftUI, SwiftData.
   - `Features/`: one package per feature
     - `Issuance`: issuance screens and view model, plus the OpenID4VCI
       session under `OpenId4VCI/`
-    - `Presentation`: OpenID4VP sessions
+    - `Presentation`: presentation screens and view model, plus the
+      OpenID4VP session under `OpenId4VP/`
     - `QRScanner`: QR code scanner UI
   - `Design/`: `DesignSystem` (theme, colors, text styles) and `UIComponents`
     (reusable views and modifiers)
@@ -89,8 +90,8 @@ Stack: iOS 17.6+, Xcode 27.2+, Swift 6, SwiftUI, SwiftData.
 - Interface packages may only declare structs, enums, protocols and
   typealiases, and only import Foundation and other interface packages (lint
   rules; `…TestSupport` targets are exempt).
-- In the `Issuance` package only files under `OpenId4VCI/` may import
-  `OpenID4VCI` or `JOSESwift` (lint rule).
+- In feature packages only files under `OpenId4VCI/` or `OpenId4VP/` may
+  import `OpenID4VCI`, `OpenID4VP` or `JOSESwift` (lint rule).
 - A SwiftData schema change needs a new schema version: scaffold it with
   `just migrate`.
 
