@@ -54,7 +54,6 @@ let package = Package(
       dependencies: [
         "Onboarding",
         .product(name: "ErrorReporting", package: "ErrorReporting"),
-        .product(name: "SwiftAccessMechanism", package: "SwiftAccessMechanism"),
       ],
     ),
   ],

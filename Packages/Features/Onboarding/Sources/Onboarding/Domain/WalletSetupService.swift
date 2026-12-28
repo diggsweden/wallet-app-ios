@@ -11,7 +11,7 @@ protocol WalletSetupService: Sendable {
   func createAccount() async throws
   func setInitialBackendGeneration() async throws
   func initHSMState() async throws
-  func registerPin(pin: String) async throws -> StretchedPIN
+  func registerPin(pin: String) async throws
 }
 
 actor BFFWalletSetupService: WalletSetupService {
@@ -57,14 +57,13 @@ actor BFFWalletSetupService: WalletSetupService {
     try await onServerParameters(client.serverParameters)
   }
 
-  func registerPin(pin: String) async throws -> StretchedPIN {
+  func registerPin(pin: String) async throws {
     guard let client = bffClient else {
       throw WalletSetupError.missingBFFClient
     }
 
     let stretched = try PINStretch().stretch(input: Data(pin.utf8))
     _ = try await client.registration(password: stretched)
-    return stretched
   }
 }
 

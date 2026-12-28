@@ -64,7 +64,7 @@ final class WalletSetupViewModel {
         return .registerPin
 
       case .registerPin:
-        _ = try await service.registerPin(pin: pin)
+        try await service.registerPin(pin: pin)
         return nil
     }
   }
