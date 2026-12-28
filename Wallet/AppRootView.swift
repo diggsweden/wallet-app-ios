@@ -30,7 +30,6 @@ struct AppRootView: View {
     }
     .sheet(item: $router.presentedSheet, content: sheetContent)
     .fullScreenCover(item: $router.presentedFullScreenCover, content: fullScreenCoverContent)
-    .environment(router)
     .onOpenURL(perform: handleOpenURL)
   }
 }
@@ -53,11 +52,19 @@ private extension AppRootView {
           saveBackendGeneration: userViewModel.saveBackendGeneration,
           onComplete: userViewModel.completeOnboarding,
         ),
+        onOpenSettings: { router.presentedSheet = .settings },
       )
     } else {
       DashboardView(
         pid: user.credentials.first,
         credentials: Array(user.credentials.dropFirst()),
+        actions: .init(
+          onOpenSettings: { router.presentedSheet = .settings },
+          onScan: { router.presentedFullScreenCover = .camera },
+          onOpenCredential: { credential in
+            router.go(to: .credentialDetails(credential))
+          },
+        ),
       )
     }
   }
@@ -95,7 +102,10 @@ private extension AppRootView {
       case .settings:
         SettingsView(
           showsLogout: userViewModel.isOnboardingCompleted,
-          onLogout: userViewModel.signOut,
+          onLogout: {
+            try await userViewModel.signOut()
+            router.reset()
+          },
         )
 
       case .presentation(let url):
@@ -105,6 +115,7 @@ private extension AppRootView {
           hsmTransport: gatewayApiClient,
           hsmServerParameters: userViewModel.user.hsmServerParameters,
           trustStore: trustStore,
+          onDismiss: { router.dismiss() },
         )
     }
   }

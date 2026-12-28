@@ -8,12 +8,12 @@ import SwiftUI
 
 struct PidCardView: View {
   let credential: SavedCredential
-  @Environment(Router.self) private var router
+  let onOpen: () -> Void
   @Environment(\.theme) private var theme
 
   var body: some View {
     Button {
-      router.go(to: .credentialDetails(credential))
+      onOpen()
     } label: {
       HStack(alignment: .center, spacing: 24) {
         Image(systemName: "person.text.rectangle")
@@ -57,7 +57,6 @@ struct PidCardView: View {
   )
 
   VStack {
-    PidCardView(credential: credential)
+    PidCardView(credential: credential) {}
   }
-  .environment(Router())
 }

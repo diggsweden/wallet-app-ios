@@ -12,7 +12,7 @@ struct SettingsSnapshotTests {
   @Test("Settings")
   func settings() {
     assertThemedDeviceSnapshots(
-      of: SettingsView {}.environment(Router())
+      of: SettingsView {}
     )
   }
 }

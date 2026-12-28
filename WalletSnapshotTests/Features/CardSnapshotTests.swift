@@ -14,7 +14,7 @@ struct CardSnapshotTests {
   @Test("PID card")
   func pidCard() {
     assertThemedSnapshots(
-      of: PidCardView(credential: Self.pid).environment(Router()),
+      of: PidCardView(credential: Self.pid) {},
       width: 360,
     )
   }
@@ -22,7 +22,7 @@ struct CardSnapshotTests {
   @Test("Document card")
   func documentCard() {
     assertThemedSnapshots(
-      of: DocumentCardView(credential: Self.document).environment(Router()),
+      of: DocumentCardView(credential: Self.document) {},
       width: 360,
     )
   }
