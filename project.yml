@@ -316,9 +316,11 @@ schemes:
     build:
       targets:
         WalletDemo: none
+        WalletTests: test
     test:
       gatherCoverageData: true
       targets:
+        - WalletTests
         - package: WalletGateway/WalletGatewayTests
         - package: WalletNetworking/WalletNetworkingTests
         - package: Jose/JoseTests
