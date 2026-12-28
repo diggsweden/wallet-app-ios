@@ -167,13 +167,13 @@ public struct OnboardingRootView<IssuanceContent: View>: View {
           pin: viewModel.context.pin,
           gatewayApi: gatewayApiClient,
           actions: .init(
-            onAccountCreated: { accountId in
+            onAccountCreated: { [viewModel] accountId in
               try await viewModel.signIn(accountId: accountId)
             },
-            onServerParameters: { parameters in
+            onServerParameters: { [viewModel] parameters in
               try await viewModel.saveHsmServerParameters(parameters)
             },
-            onBackendGeneration: { generation in
+            onBackendGeneration: { [viewModel] generation in
               try await viewModel.saveBackendGeneration(generation)
             },
             onComplete: {

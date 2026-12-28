@@ -7,7 +7,7 @@ import OpenId4VCInterface
 
 public typealias ProofKeyManager = ProofSigner & ProofKeyStore & AnyObject
 
-public enum IssuanceStep {
+public enum IssuanceStep: Sendable {
   case loadingCredentialOffer
   case preparingToAuthorize
   case authorizing(WebAuthenticator)

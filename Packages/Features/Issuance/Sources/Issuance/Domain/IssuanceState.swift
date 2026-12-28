@@ -4,7 +4,7 @@
 
 import ErrorReporting
 
-public enum IssuanceState {
+public enum IssuanceState: Sendable {
   case idle
   case step(IssuanceStep)
   case failed(at: IssuanceStep, CaughtError)
