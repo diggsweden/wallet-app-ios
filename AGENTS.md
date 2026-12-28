@@ -13,10 +13,10 @@ Stack: iOS 17.6+, Xcode 27.2+, Swift 6, SwiftUI, SwiftData.
 ## Layout
 
 - `Wallet/`: app target, the composition root. It creates the dependencies,
-  owns navigation and wires the feature packages together: `WalletApp`,
-  `AppRootView`, `OnboardingFlowView`, `Core/` (`AppConfig`, `UserViewModel`,
-  `Navigation/` with `Route`, `Router` and deeplinks) and `Features/`
-  (`Bootstrap`, `AccountReset`).
+  owns navigation and wires the feature packages together: `AppConfig`,
+  `App/` (`WalletApp`, `AppRootView`, `OnboardingFlowView`, `UserViewModel`),
+  `Bootstrap/` (app start-up and the account reset screen) and `Navigation/`
+  (`Route`, `Router` and deeplinks).
 - `Packages/`: local SwiftPM packages that hold everything else: feature
   screens and view models, protocol, crypto, network and storage logic. No
   package depends on the app.
