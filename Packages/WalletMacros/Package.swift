@@ -11,7 +11,7 @@ let package = Package(
   name: "WalletMacros",
   platforms: [
     .macOS(.v15),
-    .iOS(.v17),
+    .iOS("17.6"),
   ],
   products: [
     .library(

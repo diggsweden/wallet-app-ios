@@ -15,7 +15,7 @@ struct PackageTemplate {
   let dependencies: [LocalDependency]
 
   static let toolsVersion = "6.3"
-  static let iOSPlatform = ".v17"
+  static let iOSPlatform = "\"17.6\""
   static let languageMode = ".v6"
 
   static let currentYear = Calendar.current.component(.year, from: .now)

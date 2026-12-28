@@ -10,7 +10,7 @@ import PackageDescription
 let package = Package(
   name: "WalletGatewayInterface",
   platforms: [
-    .iOS(.v17)
+    .iOS("17.6")
   ],
   products: [
     .library(
