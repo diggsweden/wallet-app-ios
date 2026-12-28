@@ -3,11 +3,9 @@
 // SPDX-License-Identifier: EUPL-1.2
 
 import ErrorReporting
-import Foundation
-import SwiftAccessMechanism
 import Testing
 
-@testable import WalletDemo
+@testable import Onboarding
 
 // MARK: - Mock
 
@@ -39,11 +37,10 @@ final class MockWalletSetupService: WalletSetupService {
     if let failAt, case .initHSMState = failAt { throw MockError.intentional }
   }
 
-  func registerPin(pin: String) throws -> StretchedPIN {
+  func registerPin(pin: String) throws {
     calls.append(.registerPin)
     registerPinCallCount += 1
     if let failAt, case .registerPin = failAt { throw MockError.intentional }
-    return try PINStretch().stretch(input: Data(pin.utf8))
   }
 }
 

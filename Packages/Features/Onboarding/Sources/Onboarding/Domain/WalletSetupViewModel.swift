@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: EUPL-1.2
 
 import ErrorReporting
-import SwiftUI
+import Observation
 
 @MainActor
 @Observable
@@ -64,7 +64,7 @@ final class WalletSetupViewModel {
         return .registerPin
 
       case .registerPin:
-        _ = try await service.registerPin(pin: pin)
+        try await service.registerPin(pin: pin)
         return nil
     }
   }

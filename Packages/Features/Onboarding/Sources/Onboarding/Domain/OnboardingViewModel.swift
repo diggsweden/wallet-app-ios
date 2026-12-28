@@ -2,8 +2,8 @@
 //
 // SPDX-License-Identifier: EUPL-1.2
 
+import Observation
 import SwiftAccessMechanism
-import SwiftUI
 
 @MainActor
 @Observable
