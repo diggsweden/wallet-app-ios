@@ -2,7 +2,6 @@
 //
 // SPDX-License-Identifier: EUPL-1.2
 
-import CredentialInterfaces
 import SwiftAccessMechanism
 import SwiftUI
 
@@ -56,10 +55,6 @@ final class OnboardingViewModel {
     try await actions.signIn(accountId)
   }
 
-  func saveCredential(_ credential: SavedCredential) async throws {
-    try await actions.saveCredential(credential)
-  }
-
   func saveHsmServerParameters(_ parameters: ServerParameters) async throws {
     try await actions.saveHsmServerParameters(parameters)
   }
@@ -74,10 +69,6 @@ final class OnboardingViewModel {
       step = .pin
       throw OnboardingError.pinMismatch
     }
-  }
-
-  func onCompleteOnboarding() async throws {
-    try await actions.onComplete()
   }
 
   func next(from step: OnboardingStep) {
