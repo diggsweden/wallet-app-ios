@@ -6,7 +6,6 @@ import CredentialInterfaces
 import ErrorReporting
 import Foundation
 import OpenId4VCInterface
-import Presentation
 import SwiftAccessMechanism
 import Trust
 import User

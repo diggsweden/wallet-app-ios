@@ -8,8 +8,8 @@ import OpenId4VCInterface
 import SwiftUI
 import Testing
 
+@testable import Presentation
 @testable import UIComponents
-@testable import WalletDemo
 
 @MainActor
 @Suite("Presentation snapshots", .snapshots(record: .missing))

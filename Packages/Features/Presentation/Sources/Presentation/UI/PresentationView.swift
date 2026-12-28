@@ -12,7 +12,7 @@ import Trust
 import UIComponents
 import User
 
-struct PresentationView: View {
+public struct PresentationView: View {
   @State private var viewModel: PresentationViewModel
   @State private var presentedSheet: PresentationReviewSheet?
   private let onDismiss: () -> Void
@@ -20,7 +20,7 @@ struct PresentationView: View {
   @Environment(\.theme) private var theme
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-  init(
+  public init(
     url: URL,
     credentials: [SavedCredential],
     hsmTransport: any HSMTransport,
@@ -40,7 +40,7 @@ struct PresentationView: View {
     )
   }
 
-  var body: some View {
+  public var body: some View {
     // swiftlint:disable:next closure_body_length
     NavigationStack {
       ZStack {
