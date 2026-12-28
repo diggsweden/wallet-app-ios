@@ -2,9 +2,8 @@
 //
 // SPDX-License-Identifier: EUPL-1.2
 
+import Settings
 import Testing
-
-@testable import WalletDemo
 
 @MainActor
 @Suite("Settings snapshots", .snapshots(record: .missing))

@@ -5,7 +5,7 @@
 import DesignSystem
 import SwiftUI
 
-struct SettingsView: View {
+public struct SettingsView: View {
   private let showsLogout: Bool
   @Environment(\.dismiss) private var dismiss
   @Environment(\.openURL) private var openURL
@@ -13,14 +13,14 @@ struct SettingsView: View {
   @State private var settingsViewModel: SettingsViewModel
   @State private var isLogoutConfirmationPresented = false
 
-  init(showsLogout: Bool = true, onLogout: @escaping () async throws -> Void) {
+  public init(showsLogout: Bool = true, onLogout: @escaping () async throws -> Void) {
     self.showsLogout = showsLogout
     self._settingsViewModel = State(
       wrappedValue: SettingsViewModel(onLogout: onLogout)
     )
   }
 
-  var body: some View {
+  public var body: some View {
     // swiftlint:disable:next closure_body_length
     NavigationStack {
       List {
