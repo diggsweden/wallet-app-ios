@@ -46,6 +46,7 @@ let package = Package(
       dependencies: [
         "WalletGateway",
         .product(name: "HTTPTypes", package: "swift-http-types"),
+        .product(name: "OpenAPIRuntime", package: "swift-openapi-runtime"),
       ],
     ),
   ],

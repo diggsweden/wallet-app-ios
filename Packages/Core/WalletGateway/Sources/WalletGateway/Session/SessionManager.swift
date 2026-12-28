@@ -11,6 +11,7 @@ public final actor SessionManager {
   private var token: String?
   private let signingProvider: any SessionSigningProvider
   private let accountIdProvider: any AccountIdProvider
+  private let audience: String
   let client: Client
 
   public init(
@@ -18,18 +19,20 @@ public final actor SessionManager {
     accountIdProvider: any AccountIdProvider,
     baseUrl: URL,
     deviceInfo: DeviceInfo,
+    transport: any ClientTransport = URLSessionTransport(),
   ) {
     self.signingProvider = signingProvider
     self.accountIdProvider = accountIdProvider
+    audience = baseUrl.absoluteString
     client = Client(
       serverURL: baseUrl,
-      transport: URLSessionTransport(),
+      transport: transport,
       middlewares: [DeviceInfoMiddleware(deviceInfo: deviceInfo)],
     )
   }
 
   public func getToken() async throws -> String {
-    guard await accountIdProvider.accountId() != nil else {
+    guard let accountId = await accountIdProvider.accountId() else {
       reset()
       throw SessionError.noAccountId
     }
@@ -38,26 +41,26 @@ public final actor SessionManager {
       return token
     }
 
-    return try await initSession()
+    return try await initSession(accountId: accountId)
   }
 
   public func reset() {
     token = nil
   }
 
-  private func initSession() async throws -> String {
+  private func initSession(accountId: String) async throws -> String {
     let keyId = try signingProvider.keyId()
-    let nonce = try await getChallenge(keyId: keyId)
-    let sessionToken = try await validateChallenge(keyId: keyId, nonce: nonce)
+    let nonce = try await getChallenge(accountId: accountId, keyId: keyId)
+    let sessionToken = try await validateChallenge(
+      accountId: accountId,
+      keyId: keyId,
+      nonce: nonce,
+    )
     self.token = sessionToken
     return sessionToken
   }
 
-  private func getChallenge(keyId: String) async throws -> String {
-    guard let accountId = await accountIdProvider.accountId() else {
-      throw SessionError.noAccountId
-    }
-
+  private func getChallenge(accountId: String, keyId: String) async throws -> String {
     let query = Operations.InitChallenge.Input.Query(accountId: accountId, keyId: keyId)
 
     switch try await client.initChallenge(query: query) {
@@ -75,8 +78,17 @@ public final actor SessionManager {
     }
   }
 
-  private func validateChallenge(keyId: String, nonce: String) async throws -> String {
-    let jwt = try await signingProvider.signSessionJwt(keyId: keyId, nonce: nonce)
+  private func validateChallenge(
+    accountId: String,
+    keyId: String,
+    nonce: String,
+  ) async throws -> String {
+    let jwt = try await signingProvider.signSessionJwt(
+      keyId: keyId,
+      nonce: nonce,
+      accountId: accountId,
+      audience: audience,
+    )
     let input = Operations.ValidateChallenge.Input(body: .json(.init(signedJwt: jwt)))
 
     switch try await client.validateChallenge(input) {
