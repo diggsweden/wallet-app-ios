@@ -9,7 +9,7 @@ import PackageDescription
 let package = Package(
   name: "OpenId4VCInterface",
   platforms: [
-    .iOS(.v17)
+    .iOS("17.6")
   ],
   products: [
     .library(
