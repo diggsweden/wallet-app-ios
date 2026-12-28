@@ -99,7 +99,12 @@ private struct UnusedSessionSigner: SessionSigningProvider {
     throw SessionError.noKeyId
   }
 
-  func signSessionJwt(keyId: String, nonce: String) throws -> String {
+  func signSessionJwt(
+    keyId: String,
+    nonce: String,
+    accountId: String,
+    audience: String,
+  ) throws -> String {
     throw SessionError.noKeyId
   }
 }

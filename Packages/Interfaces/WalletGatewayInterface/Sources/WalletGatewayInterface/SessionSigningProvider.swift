@@ -4,5 +4,10 @@
 
 public protocol SessionSigningProvider: Sendable {
   func keyId() throws -> String
-  func signSessionJwt(keyId: String, nonce: String) async throws -> String
+  func signSessionJwt(
+    keyId: String,
+    nonce: String,
+    accountId: String,
+    audience: String,
+  ) async throws -> String
 }

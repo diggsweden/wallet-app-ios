@@ -37,7 +37,14 @@ let package = Package(
         .product(name: "SwiftAccessMechanism", package: "SwiftAccessMechanism"),
         .product(name: "WalletGatewayInterface", package: "WalletGatewayInterface"),
       ],
-    )
+    ),
+    .testTarget(
+      name: "WalletSecurityTests",
+      dependencies: [
+        "WalletSecurity",
+        .product(name: "JoseTestSupport", package: "Jose"),
+      ],
+    ),
   ],
   swiftLanguageModes: [.v6],
 )

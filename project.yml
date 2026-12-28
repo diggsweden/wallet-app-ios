@@ -317,3 +317,4 @@ schemes:
         - package: UIComponents/UIComponentsTests
         - package: AppInfo/AppInfoTests
         - package: ErrorReporting/ErrorReportingTests
+        - package: WalletSecurity/WalletSecurityTests
