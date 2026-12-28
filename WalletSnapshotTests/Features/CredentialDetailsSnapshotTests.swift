@@ -3,12 +3,11 @@
 // SPDX-License-Identifier: EUPL-1.2
 
 import CredentialInterfaces
+import Dashboard
 import Foundation
 import SwiftUI
 import Testing
 import UIComponents
-
-@testable import WalletDemo
 
 @MainActor
 @Suite("Credential details snapshots", .snapshots(record: .missing))

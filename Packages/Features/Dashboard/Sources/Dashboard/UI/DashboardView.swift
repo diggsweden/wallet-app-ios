@@ -4,18 +4,22 @@
 
 import CredentialInterfaces
 import DesignSystem
-import SwiftAccessMechanism
 import SwiftUI
 import UIComponents
 
-struct DashboardView: View {
-  let pid: SavedCredential?
-  let credentials: [SavedCredential]
-  let actions: DashboardActions
-  @Environment(\.openURL) private var openURL
+public struct DashboardView: View {
+  private let pid: SavedCredential?
+  private let credentials: [SavedCredential]
+  private let actions: DashboardActions
   @Environment(\.theme) private var theme
 
-  var body: some View {
+  public init(pid: SavedCredential?, credentials: [SavedCredential], actions: DashboardActions) {
+    self.pid = pid
+    self.credentials = credentials
+    self.actions = actions
+  }
+
+  public var body: some View {
     SoftEdgeScrollView {
       VStack(
         alignment: .center,
@@ -51,7 +55,7 @@ struct DashboardView: View {
     .toolbar {
       ToolbarItem(placement: .topBarTrailing) {
         Button {
-          openURL(AppConfig.pidIssuerUrl)
+          actions.onAddDocument()
         } label: {
           Image(systemName: "plus")
             .accessibilityLabel("Lägg till dokument")
@@ -90,20 +94,6 @@ private extension DashboardView {
 }
 
 #if DEBUG
-  // swiftlint:disable async_without_await
-  private struct PreviewHSMTransport: HSMTransport {
-    func registerState(
-      publicKey: JwkKey,
-      overwrite: Bool,
-      ttl: String?,
-    ) async throws -> RegisterStateResponse {
-      RegisterStateResponse(devAuthorizationCode: nil)
-    }
-
-    func perform(_ request: HSMRequest, operation: HSMOperation) async throws -> Data { Data() }
-  }
-  // swiftlint:enable async_without_await
-
   #Preview {
     NavigationStack {
       DashboardView(
@@ -111,6 +101,7 @@ private extension DashboardView {
         credentials: [],
         actions: .init(
           onOpenSettings: {},
+          onAddDocument: {},
           onScan: {},
           onOpenCredential: { _ in },
         ),
@@ -131,6 +122,7 @@ private extension DashboardView {
         ],
         actions: .init(
           onOpenSettings: {},
+          onAddDocument: {},
           onScan: {},
           onOpenCredential: { _ in },
         ),
